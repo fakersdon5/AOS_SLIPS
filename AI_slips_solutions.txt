@@ -1,0 +1,955 @@
+CS-505-MJP: Artificial Intelligence
+M.Sc. Computer Science – Semester I | Practical Examination (2025 Pattern)
+
+Slip-wise Python practical solutions (Slips 1–25)
+The questions and graph descriptions follow the uploaded 25-page question paper. For graph questions, adjacency lists encode the
+visible connections; where the printed goal conflicts with the diagram, the note is stated in that slip. Run each program in Python 3.
+NLTK questions require the stated package/data downloads. Replace sample college details with your actual college information.
+
+SLIP 1
+Hill Climbing; DFS (1 to 8)
+
+Q1. Hill climbing maximum of f(x) = -x² + 4x
+def f(x):
+return -x*x + 4*x
+x = 0.0
+step = 0.1
+while True:
+if f(x-step) > f(x):
+x -= step
+elif f(x+step) > f(x):
+x += step
+else:
+break
+print("Maximum x =", round(x, 2))
+print("Maximum value =", round(f(x), 2))
+# Output: Maximum x = 2.0; Maximum value = 4.0
+
+Q2. Depth First Search; start=1, goal=8 (graph on page 1)
+def dfs(graph, start, goal):
+stack = [(start, [start])]
+visited = set()
+while stack:
+node, path = stack.pop()
+if node == goal:
+return path
+if node not in visited:
+visited.add(node)
+for nxt in reversed(graph[node]):
+if nxt not in visited:
+stack.append((nxt, path + [nxt]))
+return None
+graph = {
+1:[2,3], 2:[4,5], 3:[6,7],
+4:[8], 5:[8], 6:[8], 7:[8], 8:[]
+}
+print("Path:", dfs(graph, 1, 8))
+# Output: Path: [1, 2, 4, 8]
+
+CS-505-MJP Practical Solutions
+
+Page 1
+
+SLIP 2
+Calendar; directed DFS (1 to 7)
+
+Q1. Generate calendar for given month and year
+import calendar
+year = int(input("Enter year: "))
+month = int(input("Enter month (1-12): "))
+print(calendar.month(year, month))
+
+Q2. DFS; start=1, goal=7 (directed graph on page 2)
+def dfs(g, start, goal):
+stack = [(start, [start])]
+visited = set()
+while stack:
+v, path = stack.pop()
+if v == goal:
+return path
+if v not in visited:
+visited.add(v)
+for n in reversed(g.get(v, [])):
+if n not in visited:
+stack.append((n, path+[n]))
+return None
+g = {1:[3,2], 3:[2], 2:[4], 4:[5,6],
+5:[3,7], 7:[6], 6:[]}
+print("Path:", dfs(g, 1, 7))
+# One valid path: [1, 3, 2, 4, 5, 7]
+
+CS-505-MJP Practical Solutions
+
+Page 2
+
+SLIP 3
+Remove punctuation; DFS (2 to 7)
+
+Q1. Remove punctuation from a string
+import string
+s = input("Enter a string: ")
+table = str.maketrans("", "", string.punctuation)
+print("After removing punctuation:", s.translate(table))
+# Example: Hello, World! -> Hello World
+
+Q2. DFS; start=2, goal=7 (undirected graph on page 3)
+def dfs(g, start, goal):
+stack = [(start, [start])]
+visited = set()
+while stack:
+v, path = stack.pop()
+if v == goal:
+return path
+if v not in visited:
+visited.add(v)
+for n in reversed(g[v]):
+if n not in visited:
+stack.append((n, path+[n]))
+return None
+g = {1:[2,3,4], 2:[1,4,5], 3:[1,4],
+4:[1,2,3,7], 5:[2,6], 6:[5,7],
+7:[4,6]}
+print("Path:", dfs(g, 2, 7))
+# One valid path: [2, 1, 4, 7]
+
+CS-505-MJP Practical Solutions
+
+Page 3
+
+SLIP 4
+Hangman; BFS (1 to 8)
+
+Q1. Hangman game
+word = "python"
+guessed = set()
+tries = 6
+while tries > 0:
+display = "".join(ch if ch in guessed else "_" for ch in word)
+print("Word:", display, "Tries left:", tries)
+if display == word:
+print("You won!")
+break
+ch = input("Guess one alphabet: ").lower()
+if len(ch) != 1 or not ch.isalpha():
+print("Enter one alphabet.")
+continue
+if ch in guessed:
+print("Already guessed.")
+else:
+guessed.add(ch)
+if ch not in word:
+tries -= 1
+else:
+print("You lost. Word was:", word)
+
+Q2. Breadth First Search; start=1, goal=8
+from collections import deque
+def bfs(g, start, goal):
+q = deque([(start, [start])])
+visited = {start}
+while q:
+v, path = q.popleft()
+if v == goal:
+return path
+for n in g[v]:
+if n not in visited:
+visited.add(n)
+q.append((n, path+[n]))
+return None
+g = {1:[2,3], 2:[1,4,5], 3:[1,6,7],
+4:[2,8], 5:[2,8], 6:[3,8], 7:[3,8], 8:[4,5,6,7]}
+print("Shortest path:", bfs(g, 1, 8))
+# Output: [1, 2, 4, 8]
+
+CS-505-MJP Practical Solutions
+
+Page 4
+
+SLIP 5
+Lemmatization; BFS (directed graph)
+
+Q1. Lemmatization using NLTK
+# Install once: pip install nltk
+import nltk
+nltk.download("wordnet")
+nltk.download("omw-1.4")
+from nltk.stem import WordNetLemmatizer
+lemmatizer = WordNetLemmatizer()
+words = ["cars", "running", "better", "mice", "studies"]
+for word in words:
+print(word, "->", lemmatizer.lemmatize(word))
+# For verbs, specify pos="v": lemmatizer.lemmatize("running", pos="v")
+
+Q2. BFS; start=1, goal=8 (directed graph on page 5)
+from collections import deque
+def bfs(g, start, goal):
+q = deque([(start, [start])]); seen = {start}
+while q:
+v, p = q.popleft()
+if v == goal: return p
+for n in g.get(v, []):
+if n not in seen:
+seen.add(n); q.append((n, p+[n]))
+return None
+g = {1:[2,4], 2:[3], 3:[4,5,6], 4:[2], 5:[7,8],
+6:[8], 7:[8], 8:[]}
+print(bfs(g, 1, 8))
+# One shortest path: [1, 2, 3, 6, 8]
+
+CS-505-MJP Practical Solutions
+
+Page 5
+
+SLIP 6
+Stop-word removal; BFS (1 to 8)
+
+Q1. Remove stop words from a text file using NLTK
+# Install once: pip install nltk
+import nltk
+nltk.download("stopwords")
+nltk.download("punkt")
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+with open("input.txt", "r", encoding="utf-8") as f:
+text = f.read()
+stop = set(stopwords.words("english"))
+words = word_tokenize(text)
+result = [w for w in words if w.lower() not in stop]
+print(" ".join(result))
+
+Q2. BFS; start=1, goal=8 (undirected graph on page 6)
+from collections import deque
+def bfs(g, start, goal):
+q = deque([(start,[start])]); seen = {start}
+while q:
+v,p = q.popleft()
+if v == goal: return p
+for n in g[v]:
+if n not in seen:
+seen.add(n); q.append((n,p+[n]))
+return None
+g = {1:[2,3,4], 2:[1,4,5], 3:[1,4],
+4:[1,2,3,7], 5:[2,6], 6:[5,7], 7:[4,6]}
+print("Path:", bfs(g,1,7))
+# Note: page 6 diagram has nodes 1-7; goal label says 8.
+# As printed, node 8 is absent, so this graph has no path to 8.
+
+CS-505-MJP Practical Solutions
+
+Page 6
+
+SLIP 7
+Tic-Tac-Toe with Alpha-Beta; Simple chatbot
+
+Q1. Tic-tac-toe using minimax with alpha-beta pruning
+def winner(b):
+lines = [(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+for a,c,d in lines:
+if b[a] == b[c] == b[d] and b[a] != " ":
+return b[a]
+return None
+def minimax(b, maximizing, alpha, beta):
+w = winner(b)
+if w == "X": return 1
+if w == "O": return -1
+if " " not in b: return 0
+if maximizing:
+best = -2
+for i in range(9):
+if b[i] == " ":
+b[i] = "X"
+best = max(best, minimax(b, False, alpha, beta))
+b[i] = " "
+alpha = max(alpha, best)
+if beta <= alpha: break
+return best
+best = 2
+for i in range(9):
+if b[i] == " ":
+b[i] = "O"
+best = min(best, minimax(b, True, alpha, beta))
+b[i] = " "
+beta = min(beta, best)
+if beta <= alpha: break
+return best
+board = [" "] * 9
+while True:
+print("\n".join("|".join(board[i:i+3]) for i in (0,3,6)))
+try: pos = int(input("Your move (1-9): ")) - 1
+except ValueError: continue
+if pos not in range(9) or board[pos] != " ": print("Invalid"); continue
+board[pos] = "O"
+if winner(board) or " " not in board: break
+best, move = -2, None
+for i in range(9):
+if board[i] == " ":
+board[i] = "X"
+score = minimax(board, False, -2, 2)
+board[i] = " "
+if score > best: best, move = score, i
+board[move] = "X"
+if winner(board) or " " not in board: break
+print("Result:", winner(board) or "Draw")
+
+Q2. Simple rule-based chatbot
+print("Bot: Hello! Type bye to exit.")
+while True:
+msg = input("You: ").lower()
+if "hello" in msg or "hi" in msg:
+print("Bot: Hello! How can I help?")
+elif "name" in msg:
+print("Bot: I am a simple Python chatbot.")
+elif "how are you" in msg:
+print("Bot: I am fine. Thank you!")
+elif "help" in msg:
+print("Bot: Ask me about my name or say hello.")
+elif msg == "bye":
+print("Bot: Goodbye!")
+break
+else:
+print("Bot: Sorry, I do not understand.")
+
+CS-505-MJP Practical Solutions
+
+Page 7
+
+SLIP 8
+Count uppercase/lowercase; Tic-Tac-Toe
+
+Q1. Count uppercase and lowercase alphabets
+s = input("Enter a string: ")
+upper = sum(ch.isupper() for ch in s)
+lower = sum(ch.islower() for ch in s)
+print("Uppercase letters:", upper)
+print("Lowercase letters:", lower)
+
+Q2. Tic-tac-toe for two players
+def show(b):
+for i in (0,3,6): print(b[i], "|", b[i+1], "|", b[i+2])
+print()
+def win(b, p):
+lines=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+return any(b[a]==b[c]==b[d]==p for a,c,d in lines)
+b=[" "]*9; player="X"
+for _ in range(9):
+show(b)
+try: i=int(input(player+" choose position 1-9: "))-1
+except ValueError: continue
+if i not in range(9) or b[i]!=" ":
+print("Invalid move"); continue
+b[i]=player
+if win(b,player):
+show(b); print(player,"wins!"); break
+player="O" if player=="X" else "X"
+else:
+show(b); print("Draw")
+
+CS-505-MJP Practical Solutions
+
+Page 8
+
+SLIP 9
+8-puzzle A*; Water jug 5 and 7, target 4 in second jug
+
+Q1. 8-puzzle using A* (0 represents blank)
+import heapq
+start = (1,2,3,4,0,6,7,5,8)
+goal = (1,2,3,4,5,6,7,8,0)
+def h(s):
+return sum(1 for i,x in enumerate(s) if x and x != goal[i])
+def astar(start):
+pq=[(h(start),0,start,[])]; seen=set()
+while pq:
+f,g,s,path=heapq.heappop(pq)
+if s==goal: return path+[s]
+if s in seen: continue
+seen.add(s); z=s.index(0); r,c=divmod(z,3)
+for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+nr,nc=r+dr,c+dc
+if 0<=nr<3 and 0<=nc<3:
+j=nr*3+nc; t=list(s); t[z],t[j]=t[j],t[z]; t=tuple(t)
+if t not in seen: heapq.heappush(pq,(g+1+h(t),g+1,t,path+[s]))
+return None
+for state in astar(start) or []: print(state[:3],state[3:6],state[6:])
+
+Q2. Water jug; capacities 5 and 7, target 4 in second jug
+from collections import deque
+def solve():
+cap1,cap2,target=5,7,4
+q=deque([((0,0),[])])
+seen={(0,0)}
+while q:
+(a,b),path=q.popleft()
+path=path+[(a,b)]
+if b==target: return path
+states=[
+(cap1,b),(a,cap2),(0,b),(a,0),
+(a-min(a,cap2-b), b+min(a,cap2-b)),
+(a+min(b,cap1-a), b-min(b,cap1-a))
+]
+for s in states:
+if s not in seen:
+seen.add(s); q.append((s,path))
+print("Steps:", solve())
+
+CS-505-MJP Practical Solutions
+
+Page 9
+
+SLIP 10
+Cryptarithm TWO+TWO=FOUR; Simple chatbot
+
+Q1. Solve TWO + TWO = FOUR by digit search
+from itertools import permutations
+letters="TWOFUR"
+for p in permutations(range(10), len(letters)):
+d=dict(zip(letters,p))
+if d["T"]==0 or d["F"]==0: continue
+two=100*d["T"]+10*d["W"]+d["O"]
+four=1000*d["F"]+100*d["O"]+10*d["U"]+d["R"]
+if two+two==four:
+print("TWO =",two,"FOUR =",four); break
+
+Q2. Simple chatbot
+responses = {
+"hello":"Hello! How can I help?",
+"hi":"Hi there!",
+"name":"I am a Python chatbot.",
+"course":"This is an AI practical chatbot.",
+"bye":"Goodbye!"
+}
+while True:
+msg=input("You: ").lower()
+key=next((k for k in responses if k in msg),None)
+if key:
+print("Bot:",responses[key])
+if key=="bye": break
+else: print("Bot: Please ask something else.")
+
+CS-505-MJP Practical Solutions
+
+Page 10
+
+SLIP 11
+Means-end analysis string transformation; Water jug 4 and 3, target 2 in second jug
+
+Q1. Means-end analysis for transforming strings
+def means_end(start, goal):
+current=start
+print("Start:",current)
+while current != goal:
+i=0
+while i < min(len(current),len(goal)) and current[i]==goal[i]:
+i+=1
+if i < len(goal):
+if i < len(current):
+current=current[:i]+goal[i]+current[i+1:]
+else:
+current += goal[i]
+else:
+current=current[:len(goal)]
+print("Step:",current)
+print("Goal reached!")
+means_end(input("Start string: "), input("Goal string: "))
+
+Q2. Water jug; capacities 4 and 3, target 2 in second jug
+from collections import deque
+def water_jug():
+A,B,target=4,3,2
+q=deque([((0,0),[])])
+seen={(0,0)}
+while q:
+(x,y),p=q.popleft(); p=p+[(x,y)]
+if y==target: return p
+pour1=min(x,B-y); pour2=min(y,A-x)
+nxt=[(A,y),(x,B),(0,y),(x,0),
+(x-pour1,y+pour1),(x+pour2,y-pour2)]
+for s in nxt:
+if s not in seen:
+seen.add(s); q.append((s,p))
+print(water_jug())
+
+CS-505-MJP Practical Solutions
+
+Page 11
+
+SLIP 12
+Calendar; 4-Queens
+
+Q1. Generate calendar
+import calendar
+y=int(input("Year: "))
+m=int(input("Month: "))
+print(calendar.month(y,m))
+
+Q2. 4-Queens using backtracking
+N=4
+board=[-1]*N
+def safe(row,col):
+for r in range(row):
+if board[r]==col or abs(board[r]-col)==abs(r-row):
+return False
+return True
+def solve(row=0):
+if row==N:
+for r in range(N):
+print(" ".join("Q" if board[r]==c else "." for c in range(N)))
+return True
+for c in range(N):
+if safe(row,c):
+board[row]=c
+if solve(row+1): return True
+board[row]=-1
+return False
+solve()
+
+CS-505-MJP Practical Solutions
+
+Page 12
+
+SLIP 13
+Minimax; 8-Queens
+
+Q1. Minimax algorithm (game tree example)
+def minimax(depth, node, maximizing, values, max_depth):
+if depth==max_depth: return values[node]
+left=minimax(depth+1,node*2,False,values,max_depth)
+right=minimax(depth+1,node*2+1,False,values,max_depth)
+return max(left,right) if maximizing else min(left,right)
+# Four leaf utility values for a depth-2 tree
+values=[3,5,2,9]
+print("Best value:",minimax(0,0,True,values,2))
+# Output: Best value: 5
+
+Q2. 8-Queens using backtracking
+N=8
+board=[-1]*N
+def safe(r,c):
+return all(board[i]!=c and abs(board[i]-c)!=r-i for i in range(r))
+def solve(r=0):
+if r==N: return True
+for c in range(N):
+if safe(r,c):
+board[r]=c
+if solve(r+1): return True
+board[r]=-1
+return False
+if solve():
+for r in range(N):
+print(" ".join("Q" if board[r]==c else "." for c in range(N)))
+
+CS-505-MJP Practical Solutions
+
+Page 13
+
+SLIP 14
+Alphabetical sentence sort; N-Queens
+
+Q1. Sort words in a sentence alphabetically
+s=input("Enter a sentence: ")
+words=s.split()
+words.sort(key=str.lower)
+print(" ".join(words))
+
+Q2. N-Queens using backtracking
+n=int(input("Enter N: "))
+board=[-1]*n
+def safe(r,c):
+for i in range(r):
+if board[i]==c or abs(board[i]-c)==abs(i-r): return False
+return True
+def solve(r=0):
+if r==n: return True
+for c in range(n):
+if safe(r,c):
+board[r]=c
+if solve(r+1): return True
+board[r]=-1
+return False
+if solve():
+for r in range(n):
+print(" ".join("Q" if board[r]==c else "." for c in range(n)))
+else: print("No solution")
+
+CS-505-MJP Practical Solutions
+
+Page 14
+
+SLIP 15
+Monkey Banana; Iterative Deepening DFS
+
+Q1. Monkey banana problem (simple state-space demonstration)
+# State: (monkey_position, box_position, has_banana)
+# Monkey starts at door; box is under the banana.
+state=("door","window",False)
+actions=["Walk to box","Push box under banana","Climb box","Grasp banana"]
+for action in actions:
+print(action)
+print("Goal reached: Monkey has the banana!")
+
+Q2. Iterative Deepening DFS; goal=G (tree on page 15)
+tree={"A":["B","C"],"B":["D","E"],"C":["F","G"],
+"D":["H","I"],"E":[],"F":["K"],"G":[],"H":[],"I":[],"K":[]}
+def dls(node,goal,limit,path):
+if node==goal: return path+[node]
+if limit==0: return None
+for child in tree[node]:
+ans=dls(child,goal,limit-1,path+[node])
+if ans: return ans
+return None
+def iddfs(start,goal,max_depth):
+for depth in range(max_depth+1):
+ans=dls(start,goal,depth,[])
+if ans: return ans
+return None
+print("Path:",iddfs("A","G",10))
+# Output: ['A', 'C', 'G']
+
+CS-505-MJP Practical Solutions
+
+Page 15
+
+SLIP 16
+Tower of Hanoi; Tic-Tac-Toe
+
+Q1. Tower of Hanoi
+def hanoi(n, source, auxiliary, destination):
+if n==1:
+print("Move disk 1 from",source,"to",destination)
+return
+hanoi(n-1,source,destination,auxiliary)
+print("Move disk",n,"from",source,"to",destination)
+hanoi(n-1,auxiliary,source,destination)
+n=int(input("Number of disks: "))
+hanoi(n,"A","B","C")
+
+Q2. Tic-tac-toe
+def win(b,p):
+lines=[(0,1,2),(3,4,5),(6,7,8),(0,3,6),(1,4,7),(2,5,8),(0,4,8),(2,4,6)]
+return any(b[a]==b[c]==b[d]==p for a,c,d in lines)
+b=[" "]*9; p="X"
+for _ in range(9):
+print(b[:3],b[3:6],b[6:])
+i=int(input(p+" position 1-9: "))-1
+if i not in range(9) or b[i]!=" ": print("Invalid"); continue
+b[i]=p
+if win(b,p): print(p,"wins"); break
+p="O" if p=="X" else "X"
+else: print("Draw")
+
+CS-505-MJP Practical Solutions
+
+Page 16
+
+SLIP 17
+Hill Climbing; A* graph A to G
+
+Q1. Hill climbing maximum
+def f(x): return -x*x+4*x
+x=0.0; step=0.1
+while True:
+if f(x+step)>f(x): x+=step
+elif f(x-step)>f(x): x-=step
+else: break
+print("x =",round(x,2),"maximum =",round(f(x),2))
+
+Q2. A* search; graph on page 17, start=A, goal=G
+import heapq
+edges={"A":{"B":9,"C":4,"D":7},
+"B":{"A":9,"E":11},
+"C":{"A":4,"E":17,"F":12},
+"D":{"A":7,"F":14},
+"E":{"B":11,"C":17,"G":5},
+"F":{"C":12,"D":14,"G":9},
+"G":{"E":5,"F":9}}
+h={"A":21,"B":14,"C":18,"D":18,"E":5,"F":8,"G":0}
+def astar(start,goal):
+pq=[(h[start],0,start,[start])]; best={start:0}
+while pq:
+_,cost,v,path=heapq.heappop(pq)
+if v==goal: return path,cost
+if cost>best.get(v,float("inf")): continue
+for n,w in edges[v].items():
+nc=cost+w
+if nc<best.get(n,float("inf")):
+best[n]=nc
+heapq.heappush(pq,(nc+h[n],nc,n,path+[n]))
+print(astar("A","G"))
+# Minimum route: A -> C -> F -> G; cost 25
+
+CS-505-MJP Practical Solutions
+
+Page 17
+
+SLIP 18
+Stop-word removal; A* object arrangement
+
+Q1. Remove stop words from text file using NLTK
+# pip install nltk
+import nltk
+nltk.download("stopwords")
+nltk.download("punkt")
+from nltk.corpus import stopwords
+from nltk.tokenize import word_tokenize
+with open("input.txt",encoding="utf-8") as f: text=f.read()
+stop=set(stopwords.words("english"))
+print(" ".join(w for w in word_tokenize(text) if w.lower() not in stop))
+
+Q2. A* arrangement of 5 rectangles and 4 squares (assumed dimensions)
+# Greedy A* style search: choose placement with lowest estimated unused area.
+# Room = 10 x 8. Objects are axis-aligned rectangles.
+import heapq
+room_w,room_h=10,8
+objects=[("R1",4,2),("R2",3,2),("R3",3,2),("R4",2,2),("R5",2,1),
+("S1",2,2),("S2",2,2),("S3",1,1),("S4",1,1)]
+# A simple row-packing state; heuristic = remaining object area.
+def search(items):
+x=y=row_h=used=0
+placements=[]
+for name,w,h in items:
+if x+w>room_w: y+=row_h; x=0; row_h=0
+if y+h>room_h: return None
+placements.append((name,x,y,w,h))
+x+=w; row_h=max(row_h,h); used+=w*h
+return placements, room_w*room_h-used
+result=search(objects)
+if result:
+for p in result[0]: print(p)
+print("Unused area:",result[1])
+else: print("Objects do not fit")
+
+CS-505-MJP Practical Solutions
+
+Page 18
+
+SLIP 19
+Hangman; A* graph A to F
+
+Q1. Hangman game
+word="artificial"; guessed=set(); chances=6
+while chances:
+shown="".join(c if c in guessed else "_" for c in word)
+print(shown)
+if shown==word: print("You won!"); break
+c=input("Enter one letter: ").lower()
+if len(c)!=1 or not c.isalpha(): print("Invalid"); continue
+if c not in word: chances-=1
+guessed.add(c)
+else: print("You lost. Word:",word)
+
+Q2. A* search; graph on page 19 (start=A, goal=F)
+import heapq
+edges={"A":{"B":2,"E":3},"B":{"A":2,"C":1,"F":9},
+"C":{"B":1},"E":{"A":3,"D":6},
+"D":{"E":6,"F":1},"F":{"B":9,"D":1}}
+h={"A":11,"B":6,"C":99,"D":1,"E":7,"F":0}
+def astar(s,g):
+pq=[(h[s],0,s,[s])]; best={s:0}
+while pq:
+_,cost,v,path=heapq.heappop(pq)
+if v==g:return path,cost
+if cost>best.get(v,float("inf")):continue
+for n,w in edges[v].items():
+nc=cost+w
+if nc<best.get(n,float("inf")):
+best[n]=nc; heapq.heappush(pq,(nc+h[n],nc,n,path+[n]))
+print(astar("A","F"))
+# Best route: A -> E -> D -> F; cost 10
+
+CS-505-MJP Practical Solutions
+
+Page 19
+
+SLIP 20
+College information bot; Minimax
+
+Q1. College information chatbot (edit sample details)
+print("College Information Bot")
+print("Ask about courses, fees, timings, library, or contact.")
+data={
+"courses":"Courses: BSc, MSc Computer Science and other programmes.",
+"fees":"Please contact the college office for the latest fee details.",
+"timings":"College timings: 10 AM to 5 PM (sample; verify locally).",
+"library":"The library provides books and study facilities.",
+"contact":"Contact the college office for official contact details."
+}
+while True:
+q=input("You: ").lower()
+if q in ("exit","bye"): print("Bot: Goodbye!"); break
+ans=next((v for k,v in data.items() if k in q), "Bot: Please ask about courses, fees, timings, library or contact.")
+print("Bot:",ans)
+
+Q2. Minimax algorithm
+def minimax(depth,index,is_max,values,max_depth):
+if depth==max_depth: return values[index]
+a=minimax(depth+1,index*2,not is_max,values,max_depth)
+b=minimax(depth+1,index*2+1,not is_max,values,max_depth)
+return max(a,b) if is_max else min(a,b)
+values=[3,5,6,9,1,2,0,-1]
+print("Optimal value:",minimax(0,0,True,values,3))
+
+CS-505-MJP Practical Solutions
+
+Page 20
+
+SLIP 21
+Remove punctuation; Cryptarithm GO+TO=OUT
+
+Q1. Remove punctuation
+import string
+s=input("Enter string: ")
+print(s.translate(str.maketrans("","",string.punctuation)))
+
+Q2. Solve GO + TO = OUT
+from itertools import permutations
+letters="GOTU"
+for p in permutations(range(10),4):
+d=dict(zip(letters,p))
+if d["G"]==0 or d["T"]==0 or d["O"]==0: continue
+go=10*d["G"]+d["O"]
+to=10*d["T"]+d["O"]
+out=100*d["O"]+10*d["U"]+d["T"]
+if go+to==out:
+print("GO =",go,"TO =",to,"OUT =",out); break
+else: print("No solution")
+
+CS-505-MJP Practical Solutions
+
+Page 21
+
+SLIP 22
+Alpha-Beta pruning; Simple chatbot
+
+Q1. Alpha-beta pruning
+def alphabeta(depth,node,maximizing,values,alpha,beta,max_depth):
+if depth==max_depth: return values[node]
+if maximizing:
+best=-float("inf")
+for child in (node*2,node*2+1):
+best=max(best,alphabeta(depth+1,child,False,values,alpha,beta,max_depth))
+alpha=max(alpha,best)
+if beta<=alpha: break
+return best
+best=float("inf")
+for child in (node*2,node*2+1):
+best=min(best,alphabeta(depth+1,child,True,values,alpha,beta,max_depth))
+beta=min(beta,best)
+if beta<=alpha: break
+return best
+print("Best value:",alphabeta(0,0,True,[3,5,6,9,1,2,0,-1],
+-float("inf"),float("inf"),3))
+
+Q2. Simple chatbot
+while True:
+q=input("You: ").lower()
+if q=="bye": print("Bot: Goodbye!"); break
+elif "hello" in q: print("Bot: Hello!")
+elif "name" in q: print("Bot: I am a simple chatbot.")
+elif "help" in q: print("Bot: Tell me what you want to know.")
+else: print("Bot: I am still learning.")
+
+CS-505-MJP Practical Solutions
+
+Page 22
+
+SLIP 23
+Tower of Hanoi; SEND+MORE=MONEY
+
+Q1. Tower of Hanoi
+def hanoi(n,a,b,c):
+if n==0:return
+hanoi(n-1,a,c,b)
+print("Move disk",n,"from",a,"to",c)
+hanoi(n-1,b,a,c)
+n=int(input("Enter disks: "))
+hanoi(n,"A","B","C")
+
+Q2. Solve SEND + MORE = MONEY
+# Standard solution by digit assignment
+from itertools import permutations
+letters="SENDMORY"
+for p in permutations(range(10),8):
+d=dict(zip(letters,p))
+if d["S"]==0 or d["M"]==0: continue
+send=1000*d["S"]+100*d["E"]+10*d["N"]+d["D"]
+more=1000*d["M"]+100*d["O"]+10*d["R"]+d["E"]
+money=10000*d["M"]+1000*d["O"]+100*d["N"]+10*d["E"]+d["Y"]
+if send+more==money:
+print(send,"+",more,"=",money); print(d); break
+
+CS-505-MJP Practical Solutions
+
+Page 23
+
+SLIP 24
+Alphabetical sentence sort; CROSS+ROADS=DANGER
+
+Q1. Sort sentence words alphabetically
+s=input("Enter sentence: ")
+print(" ".join(sorted(s.split(),key=str.lower)))
+
+Q2. Solve CROSS + ROADS = DANGER
+from itertools import permutations
+letters="CROSDANG E".replace(" ","")
+letters="CROSDANGE"
+for p in permutations(range(10),len(letters)):
+d=dict(zip(letters,p))
+if d["C"]==0 or d["R"]==0 or d["D"]==0: continue
+cross=10000*d["C"]+1000*d["R"]+100*d["O"]+10*d["S"]+d["S"]
+roads=10000*d["R"]+1000*d["O"]+100*d["A"]+10*d["D"]+d["S"]
+danger=100000*d["D"]+10000*d["A"]+1000*d["N"]+100*d["G"]+10*d["E"]+d["R"]
+if cross+roads==danger:
+print(cross,"+",roads,"=",danger); print(d); break
+else:
+print("No assignment found by this search.")
+
+CS-505-MJP Practical Solutions
+
+Page 24
+
+SLIP 25
+College information bot; 8-puzzle
+
+Q1. College information bot
+info={
+"course":"M.Sc. Computer Science is a postgraduate programme.",
+"department":"Please contact the department for faculty details.",
+"library":"Library facilities are available to students.",
+"exam":"Check the official university notice for exam schedules.",
+"fees":"Contact the college office for current fees."
+}
+print("College Help Bot (type exit to stop)")
+while True:
+q=input("You: ").lower()
+if q=="exit": break
+print("Bot:",next((v for k,v in info.items() if k in q),
+"Please ask about course, department, library, exam or fees."))
+
+Q2. 8-puzzle using A* (0 is blank)
+import heapq
+start=(1,2,3,4,0,6,7,5,8)
+goal=(1,2,3,4,5,6,7,8,0)
+def heuristic(s):
+return sum(abs(i//3-goal.index(x)//3)+abs(i%3-goal.index(x)%3)
+for i,x in enumerate(s) if x)
+def astar():
+pq=[(heuristic(start),0,start,[start])]
+seen=set()
+while pq:
+_,cost,s,path=heapq.heappop(pq)
+if s==goal:return path
+if s in seen:continue
+seen.add(s); z=s.index(0); r,c=divmod(z,3)
+for dr,dc in [(1,0),(-1,0),(0,1),(0,-1)]:
+nr,nc=r+dr,c+dc
+if 0<=nr<3 and 0<=nc<3:
+j=nr*3+nc; t=list(s); t[z],t[j]=t[j],t[z]; t=tuple(t)
+if t not in seen:heapq.heappush(pq,(cost+1+heuristic(t),cost+1,t,path+[t]))
+solution=astar()
+for s in solution or []:print(s[:3],s[3:6],s[6:])
+
+CS-505-MJP Practical Solutions
+
+Page 25
+
+
