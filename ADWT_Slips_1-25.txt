@@ -1,0 +1,3748 @@
+ADWT Slip Solutions
+Slip 1 – Slip 25
+
+Slip 1 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Management Form</title>
+<style>
+body {
+background-color: yellow;
+font-family: Arial, sans-serif;
+}
+h1 {
+font-size: 6pt;
+color: red;
+text-align: center;
+}
+.form-container {
+width: 400px;
+margin: 0 auto;
+padding: 20px;
+background-color: white;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+}
+input, select, textarea {
+width: 100%;
+padding: 5px;
+}
+.radio-group {
+display: flex;
+gap: 10px;
+}
+button {
+padding: 8px 15px;
+margin: 5px;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h1>Project Management</h1>
+<form>
+<div class="form-group">
+<label>Project Name</label>
+<input type="text" placeholder="project name">
+</div>
+<div class="form-group">
+<label>Assigned to</label>
+<input type="text" placeholder="Er Merry Petision">
+</div>
+<div class="form-group">
+<label>Start Date</label>
+<input type="date">
+</div>
+<div class="form-group">
+<label>End Date</label>
+
+<input type="date">
+</div>
+<div class="form-group">
+<label>Priority</label>
+<div class="radio-group">
+<label><input type="radio" name="priority"> High</label>
+<label><input type="radio" name="priority"> Average</label>
+<label><input type="radio" name="priority"> Low</label>
+</div>
+</div>
+<div class="form-group">
+<label>Description</label>
+<textarea rows="4"></textarea>
+</div>
+<button type="submit">Submit</button>
+<button type="reset">Clear</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 1 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use property_system
+// Create collections
+db.createCollection("owners")
+db.createCollection("properties")
+// Insert owners
+db.owners.insertMany([
+{ "_id": 1, "name": "Mr.Patil", "contact": "1234567890", "properties": [101, 102] },
+{ "_id": 2, "name": "Ms.Sharma", "contact": "0987654321", "properties": [103] },
+{ "_id": 3, "name": "Mr.Verma", "contact": "1234509876", "properties": [104, 105] },
+{ "_id": 4, "name": "Ms.Joshi", "contact": "0987601234", "properties": [106] },
+{ "_id": 5, "name": "Mr.Khan", "contact": "1122334455", "properties": [107, 108] },
+])
+// Insert properties
+db.properties.insertMany([
+{ "_id": 101, "address": "123 Street A", "area": "Pune", "rate": 150000, "owner_id": 1 },
+{ "_id": 102, "address": "456 Street B", "area": "Mumbai", "rate": 200000, "owner_id": 1 },
+{ "_id": 103, "address": "789 Street C", "area": "Nashik", "rate": 95000, "owner_id": 2 },
+{ "_id": 104, "address": "101 Street D", "area": "Nashik", "rate": 120000, "owner_id": 3 },
+{ "_id": 105, "address": "202 Street E", "area": "Pune", "rate": 85000, "owner_id": 3 },
+{ "_id": 106, "address": "303 Street F", "area": "Nagpur", "rate": 175000, "owner_id": 4 },
+{ "_id": 107, "address": "404 Street G", "area": "Thane", "rate": 65000, "owner_id": 5 },
+{ "_id": 108, "address": "505 Street H", "area": "Mumbai", "rate": 110000, "owner_id": 5 }
+])
+// Query a: Display area wise property details
+db.properties.aggregate([
+{ $group: { _id: "$area", properties: { $push: "$ROOT" } } }
+])
+// Query b: Display property owned by 'Mr.Patil' having minimum rate
+db.owners.aggregate([
+{ $match: { name: "Mr.Patil" } },
+{ $lookup: { from: "properties", localField: "_id", foreignField: "owner_id", as: "properties" }
+},
+{ $unwind: "$properties" },
+{ $sort: { "properties.rate": 1 } },
+{ $limit: 1 }
+])
+// Query c: Give details of owner whose property is at "Nashik"
+db.properties.aggregate([
+{ $match: { area: "Nashik" } },
+{ $lookup: { from: "owners", localField: "owner_id", foreignField: "_id", as: "owner" } },
+{ $unwind: "$owner" }
+])
+// Query d: Display area of property whose rate is less than 100000
+db.properties.find(
+{ rate: { $lt: 100000 } },
+{ area: 1, address: 1, rate: 1 }
+)
+
+Slip 2 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootstrap Grid</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div class="row">
+<div class="col-md-4">
+<div class="p-3 border bg-light">Column 1</div>
+</div>
+<div class="col-md-4">
+<div class="p-3 border bg-light">Column 2</div>
+</div>
+<div class="col-md-4">
+<div class="p-3 border bg-light">Column 3</div>
+</div>
+</div>
+</div>
+</body>
+</html>
+
+Slip 2 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use newspaper_system
+// Create collections
+db.createCollection("newspapers")
+db.createCollection("publishers")
+db.createCollection("cities")
+// Insert newspapers
+db.newspapers.insertMany([
+{ "_id": 1, "title": "Daily News", "language": "English", "publisher_id": 1, "city_id": 1,
+"sales": 50000 },
+{ "_id": 2, "title": "Nashik Times", "language": "Marathi", "publisher_id": 2, "city_id": 2,
+"sales": 30000 },
+{ "_id": 3, "title": "Ahmedabad Chronicle", "language": "Gujarati", "publisher_id": 3,
+"city_id": 3, "sales": 40000 },
+{ "_id": 4, "title": "Mumbai Mirror", "language": "English", "publisher_id": 4, "city_id": 1,
+"sales": 60000 },
+{ "_id": 5, "title": "Pune Herald", "language": "Marathi", "publisher_id": 1, "city_id": 4,
+"sales": 25000 }
+])
+// Insert publishers
+db.publishers.insertMany([
+{ "_id": 1, "name": "ABC Publishing", "state": "Maharashtra", "newspaper_ids": [1, 5] },
+{ "_id": 2, "name": "XYZ Media", "state": "Maharashtra", "newspaper_ids": [2] },
+{ "_id": 3, "name": "Gujarat News Corp", "state": "Gujarat", "newspaper_ids": [3] },
+{ "_id": 4, "name": "Mumbai Publications", "state": "Maharashtra", "newspaper_ids": [4] },
+{ "_id": 5, "name": "PQR Press", "state": "Gujarat", "newspaper_ids": [] }
+])
+// Insert cities
+db.cities.insertMany([
+{ "_id": 1, "name": "Mumbai", "state": "Maharashtra", "newspaper_ids": [1, 4] },
+{ "_id": 2, "name": "Nashik", "state": "Maharashtra", "newspaper_ids": [2] },
+{ "_id": 3, "name": "Ahmedabad", "state": "Gujarat", "newspaper_ids": [3] },
+{ "_id": 4, "name": "Pune", "state": "Maharashtra", "newspaper_ids": [5] },
+{ "_id": 5, "name": "Surat", "state": "Gujarat", "newspaper_ids": [] }
+])
+// Query a: List all newspapers available "NASHIK" city
+db.cities.aggregate([
+{ $match: { name: "Nashik" } },
+{ $lookup: { from: "newspapers", localField: "newspaper_ids", foreignField: "_id", as:
+"newspapers" } }
+])
+// Query b: List all newspaper of "Marathi" language
+db.newspapers.find(
+{ language: "Marathi" },
+{ title: 1 }
+)
+// Query c: Count no. of publishers of "Gujarat" state
+db.publishers.countDocuments({ state: "Gujarat" })
+// Query d: Show newspapers with highest sale in Maharashtra State
+db.newspapers.aggregate([
+{ $lookup: { from: "cities", localField: "city_id", foreignField: "_id", as: "city" } },
+{ $unwind: "$city" },
+{ $match: { "city.state": "Maharashtra" } },
+{ $sort: { sales: -1 } }
+])
+
+Slip 3 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Thumbnails</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<div class="row">
+<div class="col-md-4">
+<img src="image1.jpg" class="img-fluid img-thumbnail" alt="Image 1">
+</div>
+<div class="col-md-4">
+<img src="image2.jpg" class="img-fluid img-thumbnail" alt="Image 2">
+</div>
+<div class="col-md-4">
+<img src="image3.jpg" class="img-fluid img-thumbnail" alt="Image 3">
+</div>
+</div>
+</div>
+</body>
+</html>
+
+Slip 3 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use employee_system
+// Create collections
+db.createCollection("employees")
+db.createCollection("departments")
+// Insert employees
+db.employees.insertMany([
+{ "_id": 1, "name": "John Doe", "employeeId": "EMP001", "department": "Sales", "salary": 50000
+},
+{ "_id": 2, "name": "Jane Smith", "employeeId": "EMP002", "department": "Marketing", "salary":
+60000 },
+{ "_id": 3, "name": "Michael Johnson", "employeeId": "EMP003", "department": "IT", "salary":
+70000 },
+{ "_id": 4, "name": "Emily Brown", "employeeId": "EMP004", "department": "Sales", "salary":
+55000 },
+{ "_id": 5, "name": "David Lee", "employeeId": "EMP005", "department": "HR", "salary": 45000 }
+])
+// Insert departments
+db.departments.insertMany([
+{ "_id": 1, "departmentName": "Sales", "departmentId": "DEPT001", "location": "New York" },
+{ "_id": 2, "departmentName": "Marketing", "departmentId": "DEPT002", "location": "Los Angeles"
+},
+{ "_id": 3, "departmentName": "IT", "departmentId": "DEPT003", "location": "Chicago" },
+{ "_id": 4, "departmentName": "HR", "departmentId": "DEPT004", "location": "Dallas" },
+{ "_id": 5, "departmentName": "Finance", "departmentId": "DEPT005", "location": "Houston" }
+])
+// Query a: Display name of employee who has highest salary
+db.employees.find().sort({ salary: -1 }).limit(1)
+// Query b: Display biggest department with max no. of employees
+db.employees.aggregate([
+{ $group: { _id: "$department", count: { $sum: 1 } } },
+{ $sort: { count: -1 } },
+{ $limit: 1 }
+])
+// Query c: Department wise employee information
+db.employees.aggregate([
+{ $group: { _id: "$department", employees: { $push: "$name" } } }
+])
+// Query d: List employees who work in Sales dept and salary > 50000
+db.employees.find({
+department: "Sales",
+salary: { $gt: 50000 }
+})
+
+Slip 4 — correctneo.txt (Notes)
+// clear DB (optional, only if you want to start fresh)
+MATCH (n) DETACH DELETE n;
+// Create hospitals (idempotent)
+MERGE (h1:Hospital {name: 'Nashik General Hospital'})
+SET h1.location = 'Nashik', h1.rating = 4.2
+MERGE (h2:Hospital {name: 'City Hospital'})
+SET h2.location = 'Nashik', h2.rating = 4.5
+MERGE (h3:Hospital {name: 'Medical Center'})
+SET h3.location = 'Pune', h3.rating = 4.7
+MERGE (h4:Hospital {name: 'Health Care'})
+SET h4.location = 'Mumbai', h4.rating = 4.0;
+// Create specializations
+MERGE (s1:Specialization {name: 'Pediatric'})
+MERGE (s2:Specialization {name: 'Gynaec'})
+MERGE (s3:Specialization {name: 'Orthopedic'})
+MERGE (s4:Specialization {name: 'Cardiology'});
+// Create doctors
+MERGE (d1:Doctor {name: 'Dr. Deshmukh'}) SET d1.experience = 15
+MERGE (d2:Doctor {name: 'Dr. Sharma'})
+SET d2.experience = 10
+MERGE (d3:Doctor {name: 'Dr. Verma'})
+SET d3.experience = 12;
+// Create relationships using MATCH (safe across queries)
+MATCH (h1:Hospital {name: 'Nashik General Hospital'}), (s1:Specialization {name: 'Pediatric'})
+MERGE (h1)-[:HAS_SPECIALIZATION]->(s1);
+MATCH (h1:Hospital {name: 'Nashik General Hospital'}), (s2:Specialization {name: 'Gynaec'})
+MERGE (h1)-[:HAS_SPECIALIZATION]->(s2);
+MATCH (h1:Hospital {name: 'Nashik General Hospital'}), (s3:Specialization {name: 'Orthopedic'})
+MERGE (h1)-[:HAS_SPECIALIZATION]->(s3);
+MATCH (h2:Hospital {name: 'City Hospital'}), (s1:Specialization {name: 'Pediatric'})
+MERGE (h2)-[:HAS_SPECIALIZATION]->(s1);
+MATCH (h2:Hospital {name: 'City Hospital'}), (s4:Specialization {name: 'Cardiology'})
+MERGE (h2)-[:HAS_SPECIALIZATION]->(s4);
+MATCH (h3:Hospital {name: 'Medical Center'}), (s2:Specialization {name: 'Gynaec'})
+MERGE (h3)-[:HAS_SPECIALIZATION]->(s2);
+MATCH (h3:Hospital {name: 'Medical Center'}), (s3:Specialization {name: 'Orthopedic'})
+MERGE (h3)-[:HAS_SPECIALIZATION]->(s3);
+// Doctor visits
+MATCH (d1:Doctor {name: 'Dr. Deshmukh'}), (h1:Hospital {name: 'Nashik General Hospital'})
+MERGE (d1)-[:VISITS]->(h1);
+MATCH (d1:Doctor {name: 'Dr. Deshmukh'}), (h2:Hospital {name: 'City Hospital'})
+MERGE (d1)-[:VISITS]->(h2);
+MATCH (d2:Doctor {name: 'Dr. Sharma'}), (h1:Hospital {name: 'Nashik General Hospital'})
+MERGE (d2)-[:VISITS]->(h1);
+MATCH (d3:Doctor {name: 'Dr. Verma'}), (h3:Hospital {name: 'Medical Center'})
+MERGE (d3)-[:VISITS]->(h3);
+
+Slip 4 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootstrap Table</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+rel="stylesheet">
+</head>
+<body>
+<div class="container">
+<table class="table">
+<thead>
+<tr>
+<th>First Name</th>
+<th>Last Name</th>
+<th>Email</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>John</td>
+<td>Doe</td>
+<td>john@example.com</td>
+</tr>
+<tr>
+<td>Jane</td>
+<td>Smith</td>
+<td>jane@example.com</td>
+</tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>
+
+Slip 4 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use hospital_management
+// Create collections
+db.createCollection("hospitals")
+db.createCollection("doctors")
+// Insert doctors
+db.doctors.insertMany([
+{ "_id": 1, "name": "Dr. Deshmukh", "qualification": "MD - Medicine", "contact": 9876543210 },
+{ "_id": 2, "name": "Dr. Patil", "qualification": "MS - Ortho", "contact": 9876543211 },
+{ "_id": 3, "name": "Dr. Kulkarni", "qualification": "MD - Pediatric", "contact": 9876543212 },
+{ "_id": 4, "name": "Dr. Shah", "qualification": "MBBS, DGO", "contact": 9876543213 },
+{ "_id": 5, "name": "Dr. Joshi", "qualification": "MD - Cardiac", "contact": 9876543214 },
+{ "_id": 6, "name": "Dr. Pawar", "qualification": "MS - ENT", "contact": 9876543215 },
+{ "_id": 7, "name": "Dr. Singh", "qualification": "MD - Neuro", "contact": 9876543216 },
+{ "_id": 8, "name": "Dr. Ansari", "qualification": "BDS - Dental", "contact": 9876543217 },
+{ "_id": 9, "name": "Dr. Kale", "qualification": "MD - Skin", "contact": 9876543218 },
+{ "_id": 10, "name": "Dr. More", "qualification": "MS - General", "contact": 9876543219 }
+])
+// Insert hospitals (with visiting doctors and specializations)
+db.hospitals.insertMany([
+{ "_id": 1, "name": "Apollo Hospital", "city": "Nashik", "specializations": ["Orthopedic",
+"Cardiac"], "rating": 4.5, "visiting_doctors": ["Dr. Deshmukh", "Dr. Joshi"] },
+{ "_id": 2, "name": "Wockhardt Hospital", "city": "Nashik", "specializations": ["Pediatric",
+"Gynaec"], "rating": 4.8, "visiting_doctors": ["Dr. Kulkarni", "Dr. Shah"] },
+{ "_id": 3, "name": "Sahyadri Hospital", "city": "Nashik", "specializations": ["Orthopedic",
+"Neuro"], "rating": 3.9, "visiting_doctors": ["Dr. Patil", "Dr. Singh"] },
+{ "_id": 4, "name": "Life Care Hospital", "city": "Nashik Road", "specializations": ["General",
+"Pediatric"], "rating": 4.2, "visiting_doctors": ["Dr. Deshmukh", "Dr. Kulkarni"] },
+{ "_id": 5, "name": "Shatabdi Hospital", "city": "Nashik", "specializations": ["Gynaec",
+"Orthopedic"], "rating": 3.5, "visiting_doctors": ["Dr. Shah", "Dr. Patil"] },
+{ "_id": 6, "name": "Currae Hospital", "city": "Nashik", "specializations": ["Gynaec",
+"Pediatric"], "rating": 4.0, "visiting_doctors": ["Dr. Deshmukh", "Dr. Shah"] },
+{ "_id": 7, "name": "Six Sigma Hospital", "city": "Satpur", "specializations": ["Cardiac",
+"General"], "rating": 4.6, "visiting_doctors": ["Dr. Joshi", "Dr. More"] },
+{ "_id": 8, "name": "Magnum Heart Institute", "city": "Nashik", "specializations": ["Cardiac"],
+"rating": 4.9, "visiting_doctors": ["Dr. Joshi"] },
+{ "_id": 9, "name": "Sushrut Hospital", "city": "Panchavati", "specializations": ["ENT",
+"Dental"], "rating": 3.8, "visiting_doctors": ["Dr. Pawar", "Dr. Ansari"] },
+{ "_id": 10, "name": "Civil Hospital", "city": "Nashik", "specializations": ["General",
+"Orthopedic", "Pediatric"], "rating": 3.2, "visiting_doctors": ["Dr. More", "Dr. Patil", "Dr.
+Deshmukh"] }
+])
+// Query a: List the names of hospitals with 'Pediatric' specialization
+db.hospitals.find(
+{ specializations: "Pediatric" },
+{ name: 1, _id: 0 }
+)
+// Query b: List the Names of all hospitals located in 'Nashik' city
+db.hospitals.find(
+{ city: "Nashik" },
+{ name: 1, _id: 0 }
+)
+// Query c: List the names of hospitals where Dr. Deshmukh visits
+db.hospitals.find(
+{ visiting_doctors: "Dr. Deshmukh" },
+{ name: 1, _id: 0 }
+)
+// Query d: List the names of hospitals whose rating >= 4
+db.hospitals.find(
+{ rating: { $gte: 4 } },
+{ name: 1, _id: 0 }
+)
+
+Slip 5 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.styled-div {
+border: 2px solid black;
+border-radius: 10px;
+padding: 20px;
+width: 300px;
+margin: 20px auto;
+}
+table {
+border-collapse: collapse;
+width: 100%;
+border-radius: 8px;
+overflow: hidden;
+border: 1px solid #ddd;
+}
+th, td {
+border: 1px solid #ddd;
+padding: 8px;
+text-align: left;
+}
+th {
+background-color: #f2f2f2;
+}
+</style>
+</head>
+<body>
+<div class="styled-div">
+<table>
+<tr>
+<th colspan="4">
+List of Persons
+</th>
+</tr>
+<tr>
+<th>Srno</th>
+<th>Person Name</th>
+<th>Age</th>
+<th>Country</th>
+</tr>
+<tr>
+<td>1</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>2</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>3</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</table>
+</div>
+</body>
+</html>
+
+Slip 5 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use project_system
+// Create collections
+db.createCollection("employees")
+db.createCollection("projects")
+// Insert employees
+db.employees.insertMany([
+{ "_id": 1, "name": "Mr. Patil", "email": "patil@example.com", "project_ids": [101, 102] },
+{ "_id": 2, "name": "Ms. Sharma", "email": "sharma@example.com", "project_ids": [102, 103] },
+{ "_id": 3, "name": "Mr. Verma", "email": "verma@example.com", "project_ids": [104] },
+{ "_id": 4, "name": "Ms. Joshi", "email": "joshi@example.com", "project_ids": [105] },
+{ "_id": 5, "name": "Mr. Khan", "email": "khan@example.com", "project_ids": [101, 105] }
+])
+// Insert projects
+db.projects.insertMany([
+{ "_id": 101, "name": "Project Alpha", "type": "Research", "duration": 6, "employees": [1, 5] },
+{ "_id": 102, "name": "Project Beta", "type": "Development", "duration": 4, "employees": [1, 2]
+},
+{ "_id": 103, "name": "Project Gamma", "type": "Design", "duration": 3, "employees": [2] },
+{ "_id": 104, "name": "Project Delta", "type": "Research", "duration": 8, "employees": [3] },
+{ "_id": 105, "name": "Project Epsilon", "type": "Maintenance", "duration": 2, "employees": [4,
+5] }
+])
+// Query a: List all names of projects where Project_type = "Research"
+db.projects.find(
+{ type: "Research" },
+{ name: 1 }
+)
+// Query b: List all projects with duration greater than 3 months
+db.projects.find(
+{ duration: { $gt: 3 } },
+{ name: 1, duration: 1 }
+)
+// Query c: Count no. of employees working on Project Beta
+db.projects.aggregate([
+{ $match: { name: "Project Beta" } },
+{ $project: { employee_count: { $size: "$employees" } } }
+])
+// Query d: List names of projects on which Mr. Patil is working
+db.employees.aggregate([
+{ $match: { name: "Mr. Patil" } },
+{ $lookup: { from: "projects", localField: "project_ids", foreignField: "_id", as: "projects" }
+},
+{ $unwind: "$projects" },
+{ $project: { project_name: "$projects.name" } }
+])
+
+Slip 6 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Website</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+<style>
+.logo {
+width: 100px;
+height: auto;
+}
+.nav-link { color: white; }
+</style>
+</head>
+<body>
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+<a class="navbar-brand" href="#">
+<img src="logo.png" alt="Logo" class="logo">
+</a>
+<div class="collapse navbar-collapse">
+<ul class="navbar-nav ml-auto">
+<li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+<li class="nav-item"><a class="nav-link" href="#">About</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Services</a></li>
+<li class="nav-item"><a class="nav-link" href="#">Contact</a></li>
+</ul>
+</div>
+</nav>
+<!-- Main Content -->
+<div class="container mt-4">
+<h1>Welcome to Our Company</h1>
+<p>This is informative text about our company.</p>
+<img src="company-image.jpg" class="img-fluid" alt="Company Image">
+<table class="table table-striped mt-4">
+<thead>
+<tr>
+<th>Service</th>
+<th>Description</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web Development</td>
+<td>Custom website development</td>
+<td></td>
+</tr>
+<tr>
+<td>Mobile Apps</td>
+<td>iOS and Android apps</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer -->
+<footer class="bg-dark text-white text-center p-3 mt-4">
+<p>&copy; 2024 Company Name. All rights reserved.</p>
+</footer>
+</body>
+</html>
+
+Slip 6 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use insurance_system
+// Create collections
+db.createCollection("customers")
+db.createCollection("policies")
+db.createCollection("companies")
+// Insert customers
+db.customers.insertMany([
+{ "_id": 1, "name": "John Doe", "age": 35, "email": "john@example.com", "policy_ids": [101, 102]
+},
+{ "_id": 2, "name": "Jane Smith", "age": 28, "email": "jane@example.com", "policy_ids": [103] },
+{ "_id": 3, "name": "Mary Johnson", "age": 45, "email": "mary@example.com", "policy_ids": [104,
+105] },
+{ "_id": 4, "name": "James Brown", "age": 50, "email": "james@example.com", "policy_ids": [106]
+},
+{ "_id": 5, "name": "Patricia Davis", "age": 32, "email": "patricia@example.com", "policy_ids":
+[107, 108] }
+])
+// Insert policies
+db.policies.insertMany([
+{ "_id": 101, "name": "Komal Jeevan", "type": "Monthly", "premium_amount": 500, "company_id": 1,
+"customer_ids": [1] },
+{ "_id": 102, "name": "Jeevan Anand", "type": "Quarterly", "premium_amount": 1500, "company_id":
+1, "customer_ids": [1] },
+{ "_id": 103, "name": "Life Cover", "type": "Half Yearly", "premium_amount": 3000, "company_id":
+2, "customer_ids": [2] },
+{ "_id": 104, "name": "Komal Jeevan", "type": "Monthly", "premium_amount": 500, "company_id": 3,
+"customer_ids": [3] },
+{ "_id": 105, "name": "Child Plan", "type": "Yearly", "premium_amount": 6000, "company_id": 4,
+"customer_ids": [3] },
+{ "_id": 106, "name": "Pension Plan", "type": "Quarterly", "premium_amount": 2000, "company_id":
+2, "customer_ids": [4] },
+{ "_id": 107, "name": "Komal Jeevan", "type": "Half Yearly", "premium_amount": 2500,
+"company_id": 5, "customer_ids": [5] },
+{ "_id": 108, "name": "Savings Plan", "type": "Monthly", "premium_amount": 400, "company_id": 1,
+"customer_ids": [5] }
+])
+// Insert companies
+db.companies.insertMany([
+{ "_id": 1, "name": "Life Insurance Corp", "address": "123 Main St", "contact": "123-456-7890"
+},
+{ "_id": 2, "name": "HDFC Life", "address": "456 Market St", "contact": "098-765-4321" },
+{ "_id": 3, "name": "ICICI Prudential", "address": "789 Elm St", "contact": "555-123-4567" },
+{ "_id": 4, "name": "Max Life Insurance", "address": "101 Oak St", "contact": "555-765-4321" },
+{ "_id": 5, "name": "SBI Life Insurance", "address": "202 Pine St", "contact": "555-987-6543" }
+])
+// Query a: List details of customers who have taken "Komal Jeevan" Policy
+db.policies.aggregate([
+{ $match: { name: "Komal Jeevan" } },
+{ $lookup: { from: "customers", localField: "customer_ids", foreignField: "_id", as: "customers"
+} },
+{ $unwind: "$customers" }
+])
+// Query b: Display average premium amount
+db.policies.aggregate([
+{ $group: { _id: null, averagePremium: { $avg: "$premium_amount" } } }
+])
+// Query c: Increase premium amount by 5% for policy type "Monthly"
+db.policies.updateMany(
+{ type: "Monthly" },
+{ $mul: { premium_amount: 1.05 } }
+)
+// Query d: Count no. of customers who have taken policy type "Half Yearly"
+
+db.policies.aggregate([
+{ $match: { type: "Half Yearly" } },
+{ $unwind: "$customer_ids" },
+{ $group: { _id: null, count: { $sum: 1 } } }
+])
+
+Slip 7 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Text Hover Effect</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+}
+.text-container {
+font-family: 'Arial', sans-serif;
+font-size: 3em;
+color: #333;
+text-align: center;
+transition: transform 0.3s, color 0.3s;
+}
+.text-container:hover {
+color: #3498db;
+transform: perspective(500px) rotateX(10deg) rotateY(10deg);
+text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3),
+-2px -2px 5px rgba(255, 255, 255, 0.3);
+}
+</style>
+</head>
+<body>
+<div class="text-container">
+3D Hover Text
+</div>
+</body>
+</html>
+
+Slip 7 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use banking_system
+// Create collections
+db.createCollection("customers")
+db.createCollection("accounts")
+db.createCollection("branches")
+// Insert customers
+db.customers.insertMany([
+{ "_id": 1, "first_name": "Samuel", "last_name": "Smith", "email": "samuel.smith@example.com",
+"phone": "123-456-7890", "account_ids": [101, 102] },
+{ "_id": 2, "first_name": "Sandra", "last_name": "Johnson", "email":
+"sandra.johnson@example.com", "phone": "234-567-8901", "account_ids": [103] },
+{ "_id": 3, "first_name": "Michael", "last_name": "Brown", "email": "michael.brown@example.com",
+"phone": "345-678-9012", "account_ids": [104, 105] },
+{ "_id": 4, "first_name": "Sarah", "last_name": "Davis", "email": "sarah.davis@example.com",
+"phone": "456-789-0123", "account_ids": [106] },
+{ "_id": 5, "first_name": "John", "last_name": "Wilson", "email": "john.wilson@example.com",
+"phone": "567-890-1234", "account_ids": [107, 108] }
+])
+// Insert accounts
+db.accounts.insertMany([
+{ "_id": 101, "account_number": "ACC1001", "account_type": "Saving", "balance": 1000,
+"opening_date": "2020-01-01", "branch_id": 1, "customer_ids": [1] },
+{ "_id": 102, "account_number": "ACC1002", "account_type": "Checking", "balance": 500,
+"opening_date": "2021-05-15", "branch_id": 2, "customer_ids": [1] },
+{ "_id": 103, "account_number": "ACC1003", "account_type": "Saving", "balance": 1500,
+"opening_date": "2020-01-01", "branch_id": 1, "customer_ids": [2] },
+{ "_id": 104, "account_number": "ACC1004", "account_type": "Loan", "balance": 5000,
+"opening_date": "2019-07-22", "branch_id": 3, "customer_ids": [3] },
+{ "_id": 105, "account_number": "ACC1005", "account_type": "Saving", "balance": 2000,
+"opening_date": "2022-03-10", "branch_id": 3, "customer_ids": [3] },
+{ "_id": 106, "account_number": "ACC1006", "account_type": "Checking", "balance": 600,
+"opening_date": "2021-06-20", "branch_id": 1, "customer_ids": [4] },
+{ "_id": 107, "account_number": "ACC1007", "account_type": "Loan", "balance": 3000,
+"opening_date": "2019-11-25", "branch_id": 2, "customer_ids": [5] },
+{ "_id": 108, "account_number": "ACC1008", "account_type": "Saving", "balance": 1200,
+"opening_date": "2020-08-30", "branch_id": 1, "customer_ids": [5] }
+])
+// Insert branches
+db.branches.insertMany([
+{ "_id": 1, "branch_name": "Downtown Branch", "location": "Downtown" },
+{ "_id": 2, "branch_name": "Uptown Branch", "location": "Uptown" },
+{ "_id": 3, "branch_name": "Suburban Branch", "location": "Suburban" }
+])
+// Query a: List names of all customers whose first name starts with "S"
+db.customers.find(
+{ first_name: { $regex: /^S/ } },
+{ first_name: 1, last_name: 1 }
+)
+// Query b: List all customers who opened account on 1/1/2020 in Downtown branch
+db.accounts.aggregate([
+{ $match: { opening_date: "2020-01-01", branch_id: 1 } },
+{ $lookup: { from: "customers", localField: "customer_ids", foreignField: "_id", as: "customers"
+} },
+{ $unwind: "$customers" }
+])
+// Query c: List names customers where account_type="Saving"
+db.accounts.aggregate([
+{ $match: { account_type: "Saving" } },
+{ $lookup: { from: "customers", localField: "customer_ids", foreignField: "_id", as: "customers"
+} },
+{ $unwind: "$customers" },
+{ $project: { customer_name: "$customers.first_name" } }
+])
+
+// Query d: Count total no. of loan account holders of Uptown branch
+db.accounts.aggregate([
+{ $match: { account_type: "Loan", branch_id: 2 } },
+{ $unwind: "$customer_ids" },
+{ $group: { _id: null, count: { $sum: 1 } } }
+])
+
+Slip 8 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bootstrap Button Styles</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+<h2>Bootstrap Button Styles</h2>
+<div class="btn-group">
+<button type="button" class="btn btn-secondary">Secondary</button>
+<button type="button" class="btn btn-primary">Primary</button>
+<button type="button" class="btn btn-success">Success</button>
+<button type="button" class="btn btn-danger">Danger</button>
+<button type="button" class="btn btn-info">Info</button>
+<button type="button" class="btn btn-warning">Warning</button>
+<button type="button" class="btn btn-error">Warning</button>
+</div>
+</div>
+</body>
+</html>
+
+Slip 8 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use inventory_system
+// Create collections
+db.createCollection("items")
+db.createCollection("categories")
+db.createCollection("warehouses")
+// Insert items
+db.items.insertMany([
+{ "_id": 1, "name": "Planner", "category_id": 1, "status": "A", "quantity": 500, "height": 10,
+"tags": ["office", "stationery"] },
+{ "_id": 2, "name": "Notebook", "category_id": 1, "status": "B", "quantity": 200, "height": 8,
+"tags": ["office", "stationery", "writing"] },
+{ "_id": 3, "name": "Laptop", "category_id": 2, "status": "C", "quantity": 150, "height": 2,
+"tags": ["electronics", "computer"] },
+{ "_id": 4, "name": "Mouse", "category_id": 2, "status": "A", "quantity": 400, "height": 1,
+"tags": ["electronics", "computer", "accessory"] },
+{ "_id": 5, "name": "Desk Lamp", "category_id": 3, "status": "B", "quantity": 50, "height": 15,
+"tags": ["furniture", "lighting"] }
+])
+// Insert categories
+db.categories.insertMany([
+{ "_id": 1, "name": "Stationery", "description": "Office supplies and stationery" },
+{ "_id": 2, "name": "Electronics", "description": "Electronic devices and accessories" },
+{ "_id": 3, "name": "Furniture", "description": "Furniture and lighting" }
+])
+// Insert warehouses
+db.warehouses.insertMany([
+{ "_id": 1, "name": "Warehouse A", "location": "Downtown", "item_quantities": [{ "item_id": 1,
+"quantity": 15 }, { "item_id": 2, "quantity": 5 }] },
+{ "_id": 2, "name": "Warehouse B", "location": "Uptown", "item_quantities": [{ "item_id": 1,
+"quantity": 100 }, { "item_id": 3, "quantity": 30 }] },
+{ "_id": 3, "name": "Warehouse C", "location": "Suburban", "item_quantities": [{ "item_id": 4,
+"quantity": 250 }, { "item_id": 5, "quantity": 10 }] },
+{ "_id": 4, "name": "Warehouse D", "location": "Central", "item_quantities": [{ "item_id": 2,
+"quantity": 100 }, { "item_id": 3, "quantity": 120 }] },
+{ "_id": 5, "name": "Warehouse E", "location": "Northside", "item_quantities": [{ "item_id": 1,
+"quantity": 50 }, { "item_id": 4, "quantity": 100 }] }
+])
+// Query a: List all items with quantity greater than 300
+db.items.find(
+{ quantity: { $gt: 300 } },
+{ name: 1, quantity: 1 }
+)
+// Query b: List all items which have tags less than 5
+db.items.find(
+{ "tags.4": { $exists: false } },
+{ name: 1, tags: 1 }
+)
+// Query c: List items having status "B" OR (quantity < 50 AND height > 8)
+db.items.find({
+$or: [
+{ status: "B" },
+{ $and: [{ quantity: { $lt: 50 } }, { height: { $gt: 8 } }] }
+]
+})
+// Query d: Find warehouses that keep item "Planner" with stock quantity < 20
+db.warehouses.aggregate([
+{ $unwind: "$item_quantities" },
+{ $lookup: { from: "items", localField: "item_quantities.item_id", foreignField: "_id", as:
+"item_details" } },
+{ $unwind: "$item_details" },
+{ $match: { "item_details.name": "Planner", "item_quantities.quantity": { $lt: 20 } } }
+])
+
+Slip 9 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+padding: 20px;
+}
+.form-container {
+background: white;
+padding: 20px;
+border-radius: 8px;
+max-width: 600px;
+margin: 0 auto;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+}
+input, select, textarea {
+width: 100%;
+padding: 8px;
+border: 1px solid #ddd;
+border-radius: 4px;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h1>Student Registration Form</h1>
+<form>
+<div class="form-group">
+<label>First Name</label>
+<input type="text" required>
+</div>
+<div class="form-group">
+<label>Last Name</label>
+<input type="text" required>
+</div>
+<div class="form-group">
+<label>Email Address</label>
+<input type="email" required>
+</div>
+<div class="form-group">
+<label>Phone Number</label>
+<input type="tel" pattern="[0-9]{10}" placeholder="1234567890" required>
+</div>
+<div class="form-group">
+
+<label>Date of Birth</label>
+<input type="date" required>
+</div>
+<div class="form-group">
+<label>Search for Program</label>
+<input type="search" placeholder="Search for a program">
+</div>
+<div class="form-group">
+<label>Select Program</label>
+<select required>
+<option value="">Select a program</option>
+<option value="bsc_cs">Bachelor of Computer Science</option>
+<option value="bba">Bachelor of Business Administration</option>
+<option value="mtech">Master of Engineering</option>
+</select>
+</div>
+<div class="form-group">
+<label>Address</label>
+<textarea rows="4" required></textarea>
+</div>
+<button type="submit">Register</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 9 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use loan_system
+// Create collections
+db.createCollection("customers")
+db.createCollection("loans")
+// Insert customers
+db.customers.insertMany([
+{ "_id": 1, "name": "David Smith", "address": "123 Elm St, Pimpri", "phone": "123-456-7890",
+"email": "david.smith@example.com" },
+{ "_id": 2, "name": "Diana Johnson", "address": "456 Oak St, Pune", "phone": "234-567-8901",
+"email": "diana.johnson@example.com" },
+{ "_id": 3, "name": "Michael Brown", "address": "789 Pine St, Pimpri", "phone": "345-678-9012",
+"email": "michael.brown@example.com" },
+{ "_id": 4, "name": "Linda White", "address": "101 Maple St, Pimpri", "phone": "456-789-0123",
+"email": "linda.white@example.com" },
+{ "_id": 5, "name": "James Wilson", "address": "202 Cedar St, Pune", "phone": "567-890-1234",
+"email": "james.wilson@example.com" },
+{ "_id": 6, "name": "Patricia Taylor", "address": "303 Birch St, Pimpri", "phone":
+"678-901-2345", "email": "patricia.taylor@example.com" },
+{ "_id": 7, "name": "Robert Brown", "address": "404 Walnut St, Pune", "phone": "789-012-3456",
+"email": "robert.brown@example.com" },
+{ "_id": 8, "name": "Jennifer Adams", "address": "505 Chestnut St, Pimpri", "phone":
+"890-123-4567", "email": "jennifer.adams@example.com" },
+{ "_id": 9, "name": "William Clark", "address": "606 Ash St, Pimpri", "phone": "901-234-5678",
+"email": "william.clark@example.com" },
+{ "_id": 10, "name": "Mr. Patil", "address": "707 Elm St, Pune", "phone": "012-345-6789",
+"email": "mr.patil@example.com" }
+])
+// Insert loans
+db.loans.insertMany([
+{ "_id": 1, "customer_id": 1, "loan_type": "Personal", "loan_amount": 50000, "loan_date":
+"2024-01-15", "city": "Pimpri" },
+{ "_id": 2, "customer_id": 2, "loan_type": "Home", "loan_amount": 200000, "loan_date":
+"2024-02-20", "city": "Pune" },
+{ "_id": 3, "customer_id": 3, "loan_type": "Auto", "loan_amount": 80000, "loan_date":
+"2024-03-10", "city": "Pimpri" },
+{ "_id": 4, "customer_id": 4, "loan_type": "Personal", "loan_amount": 30000, "loan_date":
+"2024-04-05", "city": "Pimpri" },
+{ "_id": 5, "customer_id": 5, "loan_type": "Home", "loan_amount": 150000, "loan_date":
+"2024-05-25", "city": "Pune" },
+{ "_id": 6, "customer_id": 6, "loan_type": "Auto", "loan_amount": 60000, "loan_date":
+"2024-06-15", "city": "Pimpri" },
+{ "_id": 7, "customer_id": 7, "loan_type": "Personal", "loan_amount": 40000, "loan_date":
+"2024-07-20", "city": "Pune" },
+{ "_id": 8, "customer_id": 8, "loan_type": "Auto", "loan_amount": 70000, "loan_date":
+"2024-08-30", "city": "Pimpri" },
+{ "_id": 9, "customer_id": 9, "loan_type": "Home", "loan_amount": 180000, "loan_date":
+"2024-09-10", "city": "Pimpri" },
+{ "_id": 10, "customer_id": 10, "loan_type": "Personal", "loan_amount": 120000, "loan_date":
+"2024-10-01", "city": "Pune" }
+])
+// Query a: List all customers whose name starts with 'D'
+db.customers.find(
+{ name: { $regex: /^D/ } },
+{ name: 1 }
+)
+// Query b: List names of customers in descending order who took loan from Pimpri city
+db.loans.aggregate([
+{ $match: { city: "Pimpri" } },
+{ $lookup: { from: "customers", localField: "customer_id", foreignField: "_id", as: "customer" }
+},
+{ $unwind: "$customer" },
+{ $sort: { "customer.name": -1 } },
+{ $project: { customer_name: "$customer.name" } }
+])
+// Query c: Display customer details having maximum loan amount
+
+db.loans.aggregate([
+{ $sort: { loan_amount: -1 } },
+{ $limit: 1 },
+{ $lookup: { from: "customers", localField: "customer_id", foreignField: "_id", as: "customer" }
+},
+{ $unwind: "$customer" }
+])
+// Query d: Update address of customer "Mr. Patil" where loan amount > 100000
+db.customers.updateOne(
+{ name: "Mr. Patil" },
+{ $set: { address: "Updated Address, Pimpri" } }
+)
+
+Slip 10 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Transition Demo</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+}
+.transition-button {
+background-color: #007bff;
+color: white;
+border: none;
+padding: 15px 30px;
+font-size: 16px;
+border-radius: 5px;
+cursor: pointer;
+transition: background-color 1s ease-in, transform 0.5s ease-out;
+transition-delay: 5s, 0.5s;
+}
+.transition-button:hover {
+background-color: #000000;
+transform: scale(1.2);
+}
+.box {
+width: 100px;
+height: 100px;
+background-color: #28a745;
+margin: 20px;
+transition: all 2s ease;
+}
+.box:hover {
+width: 200px;
+background-color: #dc3545;
+border-radius: 50%;
+}
+</style>
+</head>
+<body>
+<div>
+<button class="transition-button">Hover Over Me!</button>
+<div class="box"></div>
+</div>
+</body>
+</html>
+
+Slip 10 — Q2 Solution (MongoDB (JavaScript))
+// ==========================================
+// 1. CREATE DATABASE & COLLECTIONS
+// ==========================================
+use online_shopping_db
+db.createCollection("brands")
+db.createCollection("products")
+db.createCollection("customers")
+db.createCollection("orders")
+// ==========================================
+// 2. INSERT DOCUMENTS (DATA ENTRY)
+// ==========================================
+// Insert Brands
+db.brands.insertMany([
+{ "_id": 1, "name": "Samsung", "rating": 4.5 },
+{ "_id": 2, "name": "Apple", "rating": 4.9 }, // Highest Rating
+{ "_id": 3, "name": "Nike", "rating": 4.7 },
+{ "_id": 4, "name": "Sony", "rating": 4.2 },
+{ "_id": 5, "name": "Adidas", "rating": 4.3 }
+])
+// Insert Products (Linked to Brands via brand_id)
+db.products.insertMany([
+{ "_id": 101, "name": "Galaxy S23", "brand_id": 1, "category": "Electronics", "price": 70000,
+"warranty_period": "1 year", "rating": 4.6 },
+{ "_id": 102, "name": "iPhone 14", "brand_id": 2, "category": "Electronics", "price": 80000,
+"warranty_period": "1 year", "rating": 4.8 },
+{ "_id": 103, "name": "Air Jordans", "brand_id": 3, "category": "Shoes", "price": 15000,
+"warranty_period": "3 months", "rating": 4.9 },
+{ "_id": 104, "name": "Bravia TV", "brand_id": 4, "category": "Electronics", "price": 55000,
+"warranty_period": "2 years", "rating": 4.1 },
+{ "_id": 105, "name": "Galaxy Watch", "brand_id": 1, "category": "Accessories", "price": 25000,
+"warranty_period": "1 year", "rating": 4.3 }
+])
+// Insert Customers
+db.customers.insertMany([
+{ "_id": 201, "name": "Rahul Sharma", "city": "Mumbai", "phone": "9876543210" },
+{ "_id": 202, "name": "Priya Patel", "city": "Ahmedabad", "phone": "9988776655" },
+{ "_id": 203, "name": "Amit Verma", "city": "Pune", "phone": "8877665544" },
+{ "_id": 204, "name": "Sneha Gupta", "city": "Delhi", "phone": "7766554433" },
+{ "_id": 205, "name": "Vikram Singh", "city": "Pune", "phone": "6655443322" }
+])
+// Insert Orders (Linked to Customers via customer_id)
+db.orders.insertMany([
+{ "_id": 301, "customer_id": 201, "items": [101], "bill_amount": 70000, "order_date":
+"15/08/2023" },
+{ "_id": 302, "customer_id": 202, "items": [103], "bill_amount": 15000, "order_date":
+"20/08/2023" },
+{ "_id": 303, "customer_id": 203, "items": [102], "bill_amount": 80000, "order_date":
+"15/08/2023" }, // Pune, >50k
+{ "_id": 304, "customer_id": 204, "items": [104], "bill_amount": 55000, "order_date":
+"25/08/2023" },
+{ "_id": 305, "customer_id": 205, "items": [101, 105], "bill_amount": 95000, "order_date":
+"01/09/2023" } // Pune, >50k
+])
+// ==========================================
+// 3. QUERIES
+// ==========================================
+print("\n--- Query A: Products with 1 year warranty ---")
+db.products.find(
+{ "warranty_period": "1 year" },
+{ "_id": 0, "name": 1 }
+).pretty()
+print("\n--- Query B: Customers who purchased on 15/08/2023 ---")
+db.orders.aggregate([
+
+{ $match: { "order_date": "15/08/2023" } },
+{ $lookup: {
+from: "customers",
+localField: "customer_id",
+foreignField: "_id",
+as: "customer_info"
+}},
+{ $project: { "customer_info.name": 1, "_id": 0 } }
+]).pretty()
+
+print("\n--- Query C: Product with Brand having Highest Rating ---")
+db.products.aggregate([
+{ $sort: { rating: -1 } }, // Sort products by rating desc
+{ $limit: 1 }, // Get the top 1
+{ $lookup: {
+from: "brands",
+localField: "brand_id",
+foreignField: "_id",
+as: "brand_details"
+}},
+{ $project: {
+"Product Name": "$name",
+"Brand Name": "$brand_details.name",
+"Rating": "$rating",
+"_id": 0
+}}
+]).pretty()
+
+print("\n--- Query D: Customers in 'Pune' with Bill > 50000 ---")
+db.orders.aggregate([
+{ $match: { bill_amount: { $gt: 50000 } } }, // 1. Filter by amount
+{ $lookup: {
+from: "customers",
+localField: "customer_id",
+foreignField: "_id",
+as: "customer_data"
+}},
+{ $unwind: "$customer_data" }, // 2. Flatten array to access fields
+{ $match: { "customer_data.city": "Pune" } }, // 3. Filter by City
+{ $project: {
+"Customer Name": "$customer_data.name",
+"City": "$customer_data.city",
+"Bill Amount": "$bill_amount",
+"_id": 0
+}}
+]).pretty()
+
+Slip 11 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Information</title>
+<style>
+body {
+margin: 0;
+padding: 0;
+font-family: Arial, sans-serif;
+}
+.container {
+display: flex;
+height: 100vh;
+}
+.frame {
+border: none;
+}
+.frame1 {
+width: 20%;
+background-color: #f0f0f0;
+text-align: center;
+padding: 20px;
+box-sizing: border-box;
+}
+.frame2 {
+width: 30%;
+background-color: #e0e0e0;
+padding: 20px;
+box-sizing: border-box;
+}
+.frame3 {
+width: 50%;
+background-color: #d0d0d0;
+padding: 20px;
+box-sizing: border-box;
+overflow-y: auto;
+}
+.frame2 a {
+display: block;
+margin: 10px 0;
+text-decoration: none;
+color: #007bff;
+}
+.frame2 a:hover {
+text-decoration: underline;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="frame frame1">
+<h1>Company Name</h1>
+</div>
+<div class="frame frame2" id="departmentsFrame">
+<a href="#" onclick="showDepartmentInfo('HR')">HR</a>
+<a href="#" onclick="showDepartmentInfo('Engineering')">Engineering</a>
+<a href="#" onclick="showDepartmentInfo('Marketing')">Marketing</a>
+<a href="#" onclick="showDepartmentInfo('Sales')">Sales</a>
+<a href="#" onclick="showDepartmentInfo('Finance')">Finance</a>
+</div>
+<div class="frame frame3" id="infoFrame">
+
+<p>Select a department to see the details here.</p>
+</div>
+</div>
+<script>
+function showDepartmentInfo(department) {
+let infoFrame = document.getElementById('infoFrame');
+let departmentInfo = {
+'HR': 'The HR department manages employee relations and benefits.',
+'Engineering': 'The Engineering department focuses on developing and maintaining
+products.',
+'Marketing': 'The Marketing department handles promotions, advertising, and market
+research.',
+'Sales': 'The Sales department works on generating revenue through customer sales.',
+'Finance': 'The Finance department oversees budgeting, accounting, and financial
+planning.'
+};
+infoFrame.innerHTML = '<p><strong>' + department + '</strong></p><p>' +
+departmentInfo[department] + '</p>';
+}
+</script>
+</body>
+</html>
+
+Slip 11 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use sales_system
+// Create collections
+db.createCollection("products")
+db.createCollection("customers")
+db.createCollection("orders")
+db.createCollection("invoices")
+// Insert products
+db.products.insertMany([
+{ "_id": 1, "name": "Product A", "category": "Electronics", "price": 5000, "stock": 100 },
+{ "_id": 2, "name": "Product B", "category": "Furniture", "price": 8000, "stock": 50 },
+{ "_id": 3, "name": "Product C", "category": "Books", "price": 1500, "stock": 200 },
+{ "_id": 4, "name": "Product D", "category": "Clothing", "price": 3000, "stock": 150 },
+{ "_id": 5, "name": "Product E", "category": "Electronics", "price": 7000, "stock": 80 }
+])
+// Insert customers
+db.customers.insertMany([
+{ "_id": 1, "name": "Mr. Rajiv", "address": "123 Main St, Mumbai", "phone": "9876543210",
+"email": "rajiv@example.com" },
+{ "_id": 2, "name": "Ms. Anjali", "address": "456 Elm St, Delhi", "phone": "9123456789",
+"email": "anjali@example.com" },
+{ "_id": 3, "name": "Mr. Rahul", "address": "789 Oak St, Bangalore", "phone": "9234567890",
+"email": "rahul@example.com" },
+{ "_id": 4, "name": "Ms. Priya", "address": "101 Pine St, Chennai", "phone": "9345678901",
+"email": "priya@example.com" },
+{ "_id": 5, "name": "Mr. Amit", "address": "202 Maple St, Pune", "phone": "9456789012", "email":
+"amit@example.com" }
+])
+// Insert orders
+db.orders.insertMany([
+{ "_id": 1, "customer_id": 1, "products": [{ "product_id": 1, "quantity": 2, "price": 5000 }, {
+"product_id": 3, "quantity": 1, "price": 1500 }], "order_date": "2023-07-15", "total_amount": 11500,
+"invoice_id": 1 },
+{ "_id": 2, "customer_id": 2, "products": [{ "product_id": 2, "quantity": 1, "price": 8000 }],
+"order_date": "2023-07-20", "total_amount": 8000, "invoice_id": null },
+{ "_id": 3, "customer_id": 3, "products": [{ "product_id": 4, "quantity": 3, "price": 3000 }],
+"order_date": "2023-07-25", "total_amount": 9000, "invoice_id": 2 },
+{ "_id": 4, "customer_id": 4, "products": [{ "product_id": 5, "quantity": 1, "price": 7000 }],
+"order_date": "2023-07-30", "total_amount": 7000, "invoice_id": null },
+{ "_id": 5, "customer_id": 5, "products": [{ "product_id": 1, "quantity": 1, "price": 5000 }],
+"order_date": "2023-08-01", "total_amount": 5000, "invoice_id": 3 }
+])
+// Insert invoices
+db.invoices.insertMany([
+{ "_id": 1, "order_id": 1, "invoice_date": "2023-07-16", "amount_due": 11500 },
+{ "_id": 2, "order_id": 3, "invoice_date": "2023-07-26", "amount_due": 9000 },
+{ "_id": 3, "order_id": 5, "invoice_date": "2023-08-02", "amount_due": 5000 }
+])
+// Query a: List all products in the inventory
+db.products.find({}, { name: 1, category: 1, price: 1 })
+// Query b: List details of orders with value > 20000
+db.orders.find(
+{ total_amount: { $gt: 20000 } }
+)
+// Query c: List orders which have not been processed (invoice not generated)
+db.orders.find(
+{ invoice_id: null }
+)
+// Query d: List orders along with invoice for "Mr. Rajiv"
+db.orders.aggregate([
+{ $lookup: { from: "customers", localField: "customer_id", foreignField: "_id", as: "customer" }
+},
+
+{ $unwind: "$customer" },
+{ $match: { "customer.name": "Mr. Rajiv" } },
+{ $lookup: { from: "invoices", localField: "invoice_id", foreignField: "_id", as: "invoice" } }
+])
+
+Slip 12 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Departmental Store Registration</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+padding: 20px;
+}
+.form-container {
+background: white;
+padding: 20px;
+border-radius: 8px;
+max-width: 600px;
+margin: 0 auto;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+}
+input, select, textarea {
+width: 100%;
+padding: 8px;
+border: 1px solid #ddd;
+border-radius: 4px;
+}
+.checkbox-group {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 5px;
+}
+.checkbox-group label {
+display: flex;
+align-items: center;
+gap: 5px;
+}
+button {
+padding: 10px 20px;
+margin: 5px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button[type="submit"] {
+background-color: #28a745;
+color: white;
+}
+button[type="reset"] {
+background-color: #dc3545;
+color: white;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+
+<h1>Customer Registration</h1>
+<form>
+<div class="form-group">
+<label>Name</label>
+<input type="text" required>
+</div>
+<div class="form-group">
+<label>Contact No</label>
+<input type="tel" pattern="[0-9]{10}" required>
+</div>
+<div class="form-group">
+<label>Gender</label>
+<select required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Days of Purchasing</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="days" value="monday"> Monday</label>
+<label><input type="checkbox" name="days" value="tuesday"> Tuesday</label>
+<label><input type="checkbox" name="days" value="wednesday"> Wednesday</label>
+<label><input type="checkbox" name="days" value="thursday"> Thursday</label>
+<label><input type="checkbox" name="days" value="friday"> Friday</label>
+<label><input type="checkbox" name="days" value="saturday"> Saturday</label>
+<label><input type="checkbox" name="days" value="sunday"> Sunday</label>
+</div>
+</div>
+<div class="form-group">
+<label>Favorite Item</label>
+<select required>
+<option value="">Select Favorite Item</option>
+<option value="groceries">Groceries</option>
+<option value="electronics">Electronics</option>
+<option value="clothing">Clothing</option>
+<option value="home_appliances">Home Appliances</option>
+<option value="cosmetics">Cosmetics</option>
+</select>
+</div>
+<div class="form-group">
+<label>Suggestions</label>
+<textarea rows="4" placeholder="Any suggestions for improvement..."></textarea>
+</div>
+<button type="submit">Submit</button>
+<button type="reset">Reset</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 12 — Q2 Solution (MongoDB (JavaScript))
+// ==========================================
+// 1. CREATE DATABASE & COLLECTIONS
+// ==========================================
+use movie_database
+db.createCollection("actors")
+db.createCollection("producers")
+db.createCollection("movies")
+// ==========================================
+// 2. INSERT DOCUMENTS
+// ==========================================
+// Insert Actors
+db.actors.insertMany([
+{ "_id": 1, "name": "Akshay Kumar", "gender": "Male" },
+{ "_id": 2, "name": "Paresh Rawal", "gender": "Male" },
+{ "_id": 3, "name": "Katrina Kaif", "gender": "Female" },
+{ "_id": 4, "name": "Shah Rukh Khan", "gender": "Male" },
+{ "_id": 5, "name": "Deepika Padukone", "gender": "Female" }
+])
+// Insert Producers
+db.producers.insertMany([
+{ "_id": 101, "name": "Karan Johar", "production_house": "Dharma" },
+{ "_id": 102, "name": "Aditya Chopra", "production_house": "YRF" },
+{ "_id": 103, "name": "Sajid Nadiadwala", "production_house": "NGE" },
+{ "_id": 104, "name": "Bhushan Kumar", "production_house": "T-Series" },
+{ "_id": 105, "name": "Rohit Shetty", "production_house": "Rohit Shetty Picturez" }
+])
+// Insert Movies
+db.movies.insertMany([
+{
+"_id": 1001, "title": "Sooryavanshi", "budget": 1600000000, "release_year": 2021,
+"producer_ids": [101, 105],
+"cast": [ { "actor_id": 1, "role": "Cop" }, { "actor_id": 3, "role": "Doctor" } ]
+},
+{
+"_id": 1002, "title": "Pathaan", "budget": 2500000000, "release_year": 2023,
+"producer_ids": [102],
+"cast": [ { "actor_id": 4, "role": "Spy" }, { "actor_id": 5, "role": "Agent" } ]
+},
+{
+"_id": 1003, "title": "Welcome 3", "budget": 1000000000, "release_year": 2024,
+"producer_ids": [103],
+"cast": [ { "actor_id": 1, "role": "Don" }, { "actor_id": 2, "role": "Sidekick" } ]
+},
+{
+"_id": 1004, "title": "Rocky Aur Rani", "budget": 1600000000, "release_year": 2023,
+"producer_ids": [101],
+"cast": [ { "actor_id": 5, "role": "Journalist" } ]
+},
+{
+"_id": 1005, "title": "Yodha", "budget": 500000000, "release_year": 2023,
+"producer_ids": [101],
+"cast": [ { "actor_id": 5, "role": "Commando" } ]
+}
+])
+// ==========================================
+// 3. QUERIES
+// ==========================================
+// Query A: Movie with the Highest Budget
+db.movies.find().sort({ budget: -1 }).limit(1)
+// Query B: Producer who produced >1 movie in a year
+db.movies.aggregate([
+{ $unwind: "$producer_ids" },
+{ $group: { _id: { producer: "$producer_ids", year: "$release_year" }, count: { $sum: 1 } }},
+
+{ $match: { count: { $gt: 1 } } },
+{ $lookup: { from: "producers", localField: "_id.producer", foreignField: "_id", as:
+"producer_details" } },
+{ $project: { "Producer Name": { $arrayElemAt: ["$producer_details.name", 0] }, "Year":
+"$_id.year", "Movies Count": "$count", "_id": 0 }}
+])
+// Query C: Actors who acted in a movie with 'Akshay'
+db.movies.aggregate([
+{ $match: { "cast.actor_id": 1 } },
+{ $unwind: "$cast" },
+{ $match: { "cast.actor_id": { $ne: 1 } } },
+{ $lookup: { from: "actors", localField: "cast.actor_id", foreignField: "_id", as:
+"actor_details" } },
+{ $project: { "Co-Star Name": { $arrayElemAt: ["$actor_details.name", 0] }, "_id": 0 } }
+])
+// Query D: Movies produced by more than one producer
+db.movies.find(
+{ $expr: { $gt: [{ $size: "$producer_ids" }, 1] } },
+{ title: 1, producer_ids: 1, _id: 0 }
+)
+
+Slip 13 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>University Website</title>
+<style>
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body {
+font-family: Arial, sans-serif;
+line-height: 1.6;
+}
+header {
+background-color: #2c3e50;
+color: white;
+padding: 1rem;
+text-align: center;
+}
+nav {
+background-color: #34495e;
+padding: 1rem;
+}
+nav ul {
+list-style: none;
+display: flex;
+justify-content: center;
+gap: 2rem;
+}
+nav a {
+color: white;
+text-decoration: none;
+}
+.container {
+display: flex;
+min-height: 400px;
+}
+aside {
+width: 25%;
+background-color: #ecf0f1;
+padding: 1rem;
+}
+section {
+width: 75%;
+padding: 1rem;
+background-color: white;
+}
+footer {
+background-color: #2c3e50;
+color: white;
+text-align: center;
+padding: 1rem;
+margin-top: 1rem;
+}
+.news-item {
+margin-bottom: 1rem;
+padding: 0.5rem;
+border-bottom: 1px solid #bdc3c7;
+
+}
+</style>
+</head>
+<body>
+<header>
+<h1>University Name</h1>
+<p>Excellence in Education Since 1950</p>
+</header>
+<nav>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About</a></li>
+<li><a href="#">Courses</a></li>
+<li><a href="#">Admissions</a></li>
+<li><a href="#">Contact</a></li>
+</ul>
+</nav>
+<div class="container">
+<aside>
+<h3>Latest News</h3>
+<div class="news-item">
+<h4>Admissions Open</h4>
+<p>2024 admissions are now open for all courses.</p>
+</div>
+<div class="news-item">
+<h4>Research Grant</h4>
+<p>University receives research grant.</p>
+</div>
+</aside>
+<section>
+<h2>Welcome to Our University</h2>
+<p>We are committed to providing quality education and fostering innovation.</p>
+<h3>Our Departments</h3>
+<ul>
+<li>Computer Science</li>
+<li>Engineering</li>
+<li>Business Administration</li>
+<li>Arts and Sciences</li>
+</ul>
+</section>
+</div>
+<footer>
+<p>&copy; 2024 University Name. All rights reserved.</p>
+<p>Contact: info@university.edu | Phone: +1-234-567-8900</p>
+</footer>
+</body>
+</html>
+
+Slip 13 — Q2 Solution (MongoDB (JavaScript))
+// Create database
+use student_db
+// Create collections
+db.createCollection("students")
+db.createCollection("competitions")
+db.createCollection("participations")
+// Insert students
+db.students.insertMany([
+{ "_id": 1, "name": "Alice Smith", "class": "FY" },
+{ "_id": 2, "name": "Bob Johnson", "class": "FY" },
+{ "_id": 3, "name": "Charlie Brown", "class": "SY" },
+{ "_id": 4, "name": "David Lee", "class": "SY" },
+{ "_id": 5, "name": "Eve Davis", "class": "TY" },
+{ "_id": 6, "name": "Frank White", "class": "TY" },
+{ "_id": 7, "name": "Grace Hall", "class": "FY" },
+{ "_id": 8, "name": "Heidi King", "class": "SY" },
+{ "_id": 9, "name": "Ivan Scott", "class": "TY" },
+{ "_id": 10, "name": "Judy Adams", "class": "FY" }
+])
+// Insert competitions
+db.competitions.insertMany([
+{ "_id": 1, "name": "Programming", "type": "Technical" },
+{ "_id": 2, "name": "E-Rangoli", "type": "Cultural" },
+{ "_id": 3, "name": "Debate", "type": "Literary" },
+{ "_id": 4, "name": "Robo-Wars", "type": "Technical" },
+{ "_id": 5, "name": "Chess", "type": "Strategy" }
+])
+// Insert participations
+db.participations.insertMany([
+// Programming (1) participants
+{ "student_id": 3, "competition_id": 1, "rank": 1 },
+{ "student_id": 5, "competition_id": 1, "rank": 2 },
+{ "student_id": 9, "competition_id": 1, "rank": 3 },
+{ "student_id": 1, "competition_id": 1, "rank": 10 },
+{ "student_id": 4, "competition_id": 1, "rank": 11 },
+// E-Rangoli (2) participants
+{ "student_id": 2, "competition_id": 2, "rank": 1 },
+{ "student_id": 7, "competition_id": 2, "rank": 2 },
+{ "student_id": 1, "competition_id": 2, "rank": 3 },
+{ "student_id": 10, "competition_id": 2, "rank": 4 },
+{ "student_id": 8, "competition_id": 2, "rank": 5 },
+// Debate (3) participants
+{ "student_id": 6, "competition_id": 3, "rank": 1 },
+{ "student_id": 8, "competition_id": 3, "rank": 2 },
+{ "student_id": 3, "competition_id": 3, "rank": 3 },
+// Robo-Wars (4) participants
+{ "student_id": 4, "competition_id": 4, "rank": 1 },
+{ "student_id": 9, "competition_id": 4, "rank": 2 },
+{ "student_id": 5, "competition_id": 4, "rank": 3 },
+{ "student_id": 1, "competition_id": 4, "rank": null },
+// Chess (5) participants
+{ "student_id": 7, "competition_id": 5, "rank": 1 },
+{ "student_id": 2, "competition_id": 5, "rank": 2 },
+{ "student_id": 10, "competition_id": 5, "rank": 3 }
+])
+// Query a: Display count of students participating in each competition.
+db.participations.aggregate([
+{
+$group: {
+_id: "$competition_id",
+student_count: { $sum: 1 }
+}
+},
+{
+$lookup: {
+from: "competitions",
+
+localField: "_id",
+foreignField: "_id",
+as: "competition_details"
+}
+},
+{ $unwind: "$competition_details" },
+{
+$project: {
+_id: 0,
+competition_name: "$competition_details.name",
+number_of_students: "$student_count"
+}
+},
+{ $sort: { number_of_students: -1 } }
+])
+// Query b: Find the number of students in the 'Programming' competition.
+db.competitions.aggregate([
+{ $match: { name: "Programming" } },
+{
+$lookup: {
+from: "participations",
+localField: "_id",
+foreignField: "competition_id",
+as: "participants"
+}
+},
+{
+$project: {
+_id: 0,
+competition_name: "$name",
+number_of_students: { $size: "$participants" }
+}
+}
+])
+// Query c: Display the names of first three winners of each competition.
+db.participations.aggregate([
+{ $match: { rank: { $in: [1, 2, 3] } } },
+{ $sort: { rank: 1 } },
+{
+$lookup: {
+from: "students",
+localField: "student_id",
+foreignField: "_id",
+as: "student_info"
+}
+},
+{
+$lookup: {
+from: "competitions",
+localField: "competition_id",
+foreignField: "_id",
+as: "comp_info"
+}
+},
+{ $unwind: "$student_info" },
+{ $unwind: "$comp_info" },
+{
+$group: {
+_id: "$comp_info.name",
+winners: {
+$push: {
+rank: "$rank",
+name: "$student_info.name"
+}
+}
+}
+},
+{
+$project: {
+_id: 0,
+competition_name: "$_id",
+winners: "$winners"
+
+}
+}
+])
+// Query d: Display students from class 'FY' who participated in 'E-Rangoli'.
+db.students.aggregate([
+{ $match: { class: "FY" } },
+{
+$lookup: {
+from: "participations",
+localField: "_id",
+foreignField: "student_id",
+as: "participations"
+}
+},
+{ $unwind: "$participations" },
+{
+$lookup: {
+from: "competitions",
+localField: "participations.competition_id",
+foreignField: "_id",
+as: "competition"
+}
+},
+{ $unwind: "$competition" },
+{ $match: { "competition.name": "E-Rangoli" } },
+{
+$project: {
+_id: 0,
+student_name: "$name",
+class: "$class",
+competition: "$competition.name",
+rank: "$participations.rank"
+}
+}
+])
+
+Slip 14 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Travel Booking Form</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+padding: 20px;
+}
+.form-container {
+background: white;
+padding: 20px;
+border-radius: 8px;
+max-width: 600px;
+margin: 0 auto;
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+}
+input, select, textarea {
+width: 100%;
+padding: 8px;
+border: 1px solid #ddd;
+border-radius: 4px;
+}
+.checkbox-group {
+display: flex;
+flex-wrap: wrap;
+gap: 10px;
+margin-top: 5px;
+}
+.checkbox-group label {
+display: flex;
+align-items: center;
+gap: 5px;
+font-weight: normal;
+}
+button {
+padding: 10px 20px;
+margin: 5px;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+}
+button[type="submit"] {
+background-color: #28a745;
+color: white;
+}
+button[type="reset"] {
+background-color: #dc3545;
+color: white;
+}
+</style>
+</head>
+
+<body>
+<div class="form-container">
+<h1>Travel Booking Form</h1>
+<form>
+<div class="form-group">
+<label>Name</label>
+<input type="text" required>
+</div>
+<div class="form-group">
+<label>Address</label>
+<textarea rows="3" required></textarea>
+</div>
+<div class="form-group">
+<label>Contact No</label>
+<input type="tel" pattern="[0-9]{10}" required>
+</div>
+<div class="form-group">
+<label>Gender</label>
+<select required>
+<option value="">Select Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+<option value="other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label>Preferred Season</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="season" value="winter"> Winter</label>
+<label><input type="checkbox" name="season" value="summer"> Summer</label>
+<label><input type="checkbox" name="season" value="spring"> Spring</label>
+<label><input type="checkbox" name="season" value="autumn"> Autumn</label>
+</div>
+</div>
+<div class="form-group">
+<label>Location Type</label>
+<select required>
+<option value="">Select Location Type</option>
+<option value="beach">Beach</option>
+<option value="mountain">Mountain</option>
+<option value="city">City</option>
+<option value="countryside">Countryside</option>
+<option value="historical">Historical</option>
+</select>
+</div>
+<button type="submit">Submit Booking</button>
+<button type="reset">Reset Form</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 14 — Q2 Solution (Neo4j (Cypher))
+// Create Scholarships
+CREATE (s1:Scholarship {name: 'Merit Scholarship', category: 'General', income_limit: 500000, year:
+'2020-2021'})
+CREATE (s2:Scholarship {name: 'OBC Scholarship', category: 'OBC', income_limit: 800000, year:
+'2020-2021'})
+CREATE (s3:Scholarship {name: 'SC Scholarship', category: 'SC', income_limit: 600000, year:
+'2020-2021'})
+CREATE (s4:Scholarship {name: 'Sports Scholarship', category: 'General', income_limit: 700000, year:
+'2020-2021'})
+CREATE (s5:Scholarship {name: 'OBC Merit Scholarship', category: 'OBC', income_limit: 900000, year:
+'2021-2022'})
+// Create Students
+CREATE (st1:Student {name: 'Rahul Sharma', category: 'OBC', income: 400000, year: '2020-2021'})
+CREATE (st2:Student {name: 'Priya Singh', category: 'General', income: 300000, year: '2020-2021'})
+CREATE (st3:Student {name: 'Amit Kumar', category: 'SC', income: 350000, year: '2020-2021'})
+CREATE (st4:Student {name: 'Sneha Patel', category: 'OBC', income: 450000, year: '2020-2021'})
+CREATE (st5:Student {name: 'Raj Verma', category: 'General', income: 600000, year: '2020-2021'})
+// Create Relationships - Students Applied for Scholarships
+CREATE (st1)-[:APPLIED_FOR {status: 'approved', amount: 50000}]->(s2)
+CREATE (st1)-[:APPLIED_FOR {status: 'approved', amount: 30000}]->(s1)
+CREATE (st2)-[:APPLIED_FOR {status: 'approved', amount: 40000}]->(s1)
+CREATE (st3)-[:APPLIED_FOR {status: 'approved', amount: 60000}]->(s3)
+CREATE (st4)-[:APPLIED_FOR {status: 'approved', amount: 55000}]->(s2)
+CREATE (st5)-[:APPLIED_FOR {status: 'rejected', reason: 'Income exceeds limit'}]->(s1)
+// Create Relationships - Recommendations
+CREATE (st1)-[:RECOMMENDED {to: 'friend', date: '2021-01-15'}]->(s2)
+CREATE (st2)-[:RECOMMENDED {to: 'family', date: '2021-02-20'}]->(s1)
+CREATE (st3)-[:RECOMMENDED {to: 'friend', date: '2021-03-10'}]->(s3)
+CREATE (st4)-[:RECOMMENDED {to: 'colleague', date: '2021-01-25'}]->(s2)
+// Query a: List names of scholarship for OBC category
+MATCH (s:Scholarship {category: 'OBC'})
+RETURN s.name
+// Query b: Count students benefitted by scholarship in year 2020-2021
+MATCH (st:Student {year: '2020-2021'})-[:APPLIED_FOR {status: 'approved'}]->(s:Scholarship)
+RETURN COUNT(DISTINCT st) AS students_benefitted
+// Query c: Update income limit for OBC Scholarship
+MATCH (s:Scholarship {name: 'OBC Scholarship'})
+SET s.income_limit = 850000
+RETURN s.name, s.income_limit
+// Query d: List most popular scholarship
+MATCH (st:Student)-[r:APPLIED_FOR {status: 'approved'}]->(s:Scholarship)
+WITH s, COUNT(r) AS application_count
+RETURN s.name, application_count
+ORDER BY application_count DESC
+LIMIT 1
+
+Slip 15 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Registration Form</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+<style>
+.form-container {
+max-width: 600px;
+margin: 50px auto;
+padding: 30px;
+border: 1px solid #ddd;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.form-title {
+text-align: center;
+margin-bottom: 30px;
+color: #333;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="form-container">
+<h2 class="form-title">Registration Form</h2>
+<form>
+<div class="form-row">
+<div class="form-group col-md-6">
+<label><strong>First Name</strong></label>
+<input type="text" class="form-control" placeholder="First Name">
+</div>
+<div class="form-group col-md-6">
+<label><strong>Last Name</strong></label>
+<input type="text" class="form-control" placeholder="Last Name">
+</div>
+</div>
+<div class="form-group">
+<label><strong>Department Office</strong></label>
+<select class="form-control">
+<option>Select your Department Office</option>
+<option>Computer Science</option>
+<option>Engineering</option>
+<option>Business</option>
+<option>Arts</option>
+</select>
+</div>
+<div class="form-group">
+<label><strong>Username</strong></label>
+<input type="text" class="form-control" placeholder="Username">
+</div>
+<div class="form-row">
+<div class="form-group col-md-6">
+<label><strong>Password</strong></label>
+<input type="password" class="form-control" placeholder="Password">
+</div>
+<div class="form-group col-md-6">
+<label><strong>Confirm Password</strong></label>
+<input type="password" class="form-control" placeholder="Confirm Password">
+</div>
+</div>
+<div class="form-group">
+<label><strong>E-Mail</strong></label>
+<input type="email" class="form-control" placeholder="E-Mail Address">
+
+</div>
+<div class="form-group">
+<label><strong>Contact No.</strong></label>
+<input type="tel" class="form-control" placeholder="(City)">
+</div>
+<button type="submit" class="btn btn-primary btn-block">Register</button>
+</form>
+</div>
+</div>
+</body>
+</html>
+
+Slip 15 — Q2 Solution (Neo4j (Cypher))
+// Create Actors
+CREATE (a1:Actor {name: 'Shahrukh Khan', age: 58, awards: 15})
+CREATE (a2:Actor {name: 'Aamir Khan', age: 58, awards: 12})
+CREATE (a3:Actor {name: 'Salman Khan', age: 57, awards: 8})
+CREATE (a4:Actor {name: 'Deepika Padukone', age: 38, awards: 10})
+CREATE (a5:Actor {name: 'Priyanka Chopra', age: 41, awards: 7})
+// Create Movies
+CREATE (m1:Movie {title: 'DDLJ', business: 100000000, year: 1995, awards: 5})
+CREATE (m2:Movie {title: '3 Idiots', business: 150000000, year: 2009, awards: 8})
+CREATE (m3:Movie {title: 'Bajrangi Bhaijaan', business: 120000000, year: 2015, awards: 6})
+CREATE (m4:Movie {title: 'Chennai Express', business: 90000000, year: 2013, awards: 3})
+CREATE (m5:Movie {title: 'Padmaavat', business: 130000000, year: 2018, awards: 7})
+CREATE (m6:Movie {title: 'Dangal', business: 200000000, year: 2016, awards: 10})
+// Create Relationships - Actors in Movies
+CREATE (a1)-[:ACTED_IN {role: 'Raj'}]->(m1)
+CREATE (a1)-[:ACTED_IN {role: 'Rahul'}]->(m4)
+CREATE (a2)-[:ACTED_IN {role: 'Rancho'}]->(m2)
+CREATE (a2)-[:ACTED_IN {role: 'Mahavir'}]->(m6)
+CREATE (a3)-[:ACTED_IN {role: 'Pawan'}]->(m3)
+CREATE (a4)-[:ACTED_IN {role: 'Meena'}]->(m4)
+CREATE (a4)-[:ACTED_IN {role: 'Padmavati'}]->(m5)
+CREATE (a5)-[:ACTED_IN {role: 'Supporting'}]->(m2)
+// Query a: Find movie which made highest business
+MATCH (m:Movie)
+RETURN m.title, m.business
+ORDER BY m.business DESC
+LIMIT 1
+// Query b: Display details of movie along with actors
+MATCH (m:Movie)<-[:ACTED_IN]-(a:Actor)
+RETURN m.title, m.year, m.business, COLLECT(a.name) AS actors
+// Query c: List all movies of 'Shahrukh Khan'
+MATCH (a:Actor {name: 'Shahrukh Khan'})-[:ACTED_IN]->(m:Movie)
+RETURN m.title, m.year
+// Query d: Display movies having more than 2 awards received
+MATCH (m:Movie)
+WHERE m.awards > 2
+RETURN m.title, m.awards
+ORDER BY m.awards DESC
+
+Slip 16 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Form</title>
+<link href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css"
+rel="stylesheet">
+<style>
+.contact-container {
+max-width: 800px;
+margin: 50px auto;
+padding: 30px;
+border: 1px solid #ddd;
+border-radius: 10px;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.contact-header {
+text-align: center;
+margin-bottom: 30px;
+color: #333;
+}
+.contact-info {
+background-color: #f8f9fa;
+padding: 20px;
+border-radius: 5px;
+margin-bottom: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<div class="contact-container">
+<div class="contact-header">
+<h2>Contact Us</h2>
+<p class="lead">We would love to hear from you!</p>
+</div>
+<div class="contact-info">
+<p><strong>Find Name:</strong> Enter First Name:</p>
+</div>
+<form>
+<div class="form-row">
+<div class="form-group col-md-6">
+<label>First Name</label>
+<input type="text" class="form-control" placeholder="Enter First Name">
+</div>
+<div class="form-group col-md-6">
+<label>Last Name</label>
+<input type="text" class="form-control" placeholder="Enter Last Name">
+</div>
+</div>
+<div class="form-group">
+<label>Email</label>
+<input type="email" class="form-control" placeholder="Enter email">
+</div>
+<div class="form-group">
+<label>Comment</label>
+<textarea class="form-control" rows="4" placeholder="Enter your
+comment"></textarea>
+</div>
+<button type="submit" class="btn btn-primary btn-block">Submit</button>
+</form>
+</div>
+</div>
+
+</body>
+</html>
+
+Slip 16 — Q2 Solution (Neo4j (Cypher))
+// Create Nodes: Persons (Customers)
+CREATE (p1:Person {name: 'Sunil', phone: '9876543210', area: 'Koregaon Park'})
+CREATE (p2:Person {name: 'Anjali', phone: '9123456789', area: 'Baner'})
+CREATE (p3:Person {name: 'Rohan', phone: '9234567890', area: 'Hinjewadi'})
+CREATE (p4:Person {name: 'Priya', phone: '9345678901', area: 'Koregaon Park'})
+CREATE (p5:Person {name: 'Suresh', phone: '9456789012', area: 'Baner'})
+// Create Nodes: Companies (Food Services)
+CREATE (c1:Company {name: 'Swiggy'})
+CREATE (c2:Company {name: 'Zomato'})
+// Create Nodes: Restaurants (Hotels)
+CREATE (r1:Restaurant {name: 'Tiranga', area: 'Koregaon Park', cuisine: 'Indian'})
+CREATE (r2:Restaurant {name: 'Pizza Express', area: 'Baner', cuisine: 'Italian'})
+CREATE (r3:Restaurant {name: 'Chaitanyas', area: 'Koregaon Park', cuisine: 'South Indian'})
+CREATE (r4:Restaurant {name: 'Budget Biryani', area: 'Hinjewadi', cuisine: 'Indian'})
+CREATE (r5:Restaurant {name: 'German Bakery', area: 'Koregaon Park', cuisine: 'Cafe'})
+// Create Nodes: Orders
+CREATE (o1:Order {order_id: 'O-101', date: '1/1/2023', total_amount: 550})
+CREATE (o2:Order {order_id: 'O-102', date: '1/1/2023', total_amount: 300})
+CREATE (o3:Order {order_id: 'O-103', date: '2/1/2023', total_amount: 1200})
+CREATE (o4:Order {order_id: 'O-104', date: '3/1/2023', total_amount: 400})
+CREATE (o5:Order {order_id: 'O-105', date: '4/1/2023', total_amount: 600})
+// Create Relationships: Restaurants LISTED_ON Companies
+CREATE (r1)-[:LISTED_ON]->(c1)
+CREATE (r1)-[:LISTED_ON]->(c2)
+CREATE (r2)-[:LISTED_ON]->(c1)
+CREATE (r3)-[:LISTED_ON]->(c2)
+CREATE (r4)-[:LISTED_ON]->(c1)
+CREATE (r4)-[:LISTED_ON]->(c2)
+CREATE (r5)-[:LISTED_ON]->(c2)
+// Create Relationships: Person PLACES Order, Order VIA Company, Order ORDERED_FROM Restaurant
+CREATE (p1)-[:PLACES]->(o1)
+CREATE (o1)-[:VIA]->(c1)
+CREATE (o1)-[:ORDERED_FROM]->(r1)
+CREATE (p2)-[:PLACES]->(o2)
+CREATE (o2)-[:VIA]->(c2)
+CREATE (o2)-[:ORDERED_FROM]->(r3)
+CREATE (p3)-[:PLACES]->(o3)
+CREATE (o3)-[:VIA]->(c1)
+CREATE (o3)-[:ORDERED_FROM]->(r2)
+CREATE (p5)-[:PLACES]->(o4)
+CREATE (o4)-[:VIA]->(c1)
+CREATE (o4)-[:ORDERED_FROM]->(r4)
+CREATE (p1)-[:PLACES]->(o5)
+CREATE (o5)-[:VIA]->(c2)
+CREATE (o5)-[:ORDERED_FROM]->(r1)
+// Create Relationships: Person RATES Restaurant (for query c)
+CREATE (p1)-[:RATES_RESTAURANT {rating: 5}]->(r1)
+CREATE (p2)-[:RATES_RESTAURANT {rating: 4}]->(r3)
+CREATE (p3)-[:RATES_RESTAURANT {rating: 3}]->(r2)
+CREATE (p5)-[:RATES_RESTAURANT {rating: 2}]->(r4)
+CREATE (p4)-[:RATES_RESTAURANT {rating: 5}]->(r5)
+CREATE (p1)-[:RATES_RESTAURANT {rating: 4}]->(r1) // Sunil rates r1 again
+// Create Relationships: Person RECOMMENDS Restaurant (for query d)
+CREATE (p1)-[:RECOMMENDS]->(r1)
+CREATE (p4)-[:RECOMMENDS]->(r1)
+CREATE (p2)-[:RECOMMENDS]->(r3)
+CREATE (p1)-[:RECOMMENDS]->(r5)
+CREATE (p4)-[:RECOMMENDS]->(r5)
+CREATE (p2)-[:RECOMMENDS]->(r5) // r5 is very recommended
+// ---
+
+// Task 6: Answer the Queries
+// --// Query a: Count no. of customers who place order on “1/1/2023”
+MATCH (p:Person)-[:PLACES]->(o:Order {date: "1/1/2023"})
+RETURN COUNT(DISTINCT p) AS customers_on_date
+// Query b: List the names of customers whose name starts with S and place order using Swiggy
+MATCH (p:Person)-[:PLACES]->(o:Order)-[:VIA]->(c:Company {name: "Swiggy"})
+WHERE p.name STARTS WITH 'S'
+RETURN DISTINCT p.name AS customer_name
+// Query c: List the names of hotels with high rating (>=4).
+MATCH (p:Person)-[r:RATES_RESTAURANT]->(h:Restaurant)
+WITH h, AVG(r.rating) AS average_rating
+WHERE average_rating >= 4
+RETURN h.name AS hotel_name, average_rating
+// Query d: List the most recommended hotels in 'Koregaon Park' area.
+MATCH (p:Person)-[:RECOMMENDS]->(h:Restaurant {area: "Koregaon Park"})
+WITH h, COUNT(p) AS recommendations
+RETURN h.name AS hotel_name, recommendations
+ORDER BY recommendations DESC
+LIMIT 1
+
+Slip 17 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS Box Model</title>
+<style>
+.box-model {
+width: 300px;
+height: 200px;
+background-color: lightblue;
+border: 15px solid navy;
+padding: 20px;
+margin: 30px auto;
+border-radius: 10px;
+text-align: center;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: Arial, sans-serif;
+}
+.content {
+background-color: white;
+padding: 10px;
+border-radius: 5px;
+}
+</style>
+</head>
+<body>
+<div class="box-model">
+<div class="content">
+<h3>Box Model Example</h3>
+<p>Content Area</p>
+<p>Padding: 20px</p>
+<p>Border: 15px</p>
+<p>Margin: 30px</p>
+</div>
+</div>
+</body>
+</html>
+
+Slip 17 — Q2 Solution (Neo4j (Cypher))
+// Create Authors
+CREATE (a1:Author {name: 'J.K. Rowling', nationality: 'British', books_written: 15})
+CREATE (a2:Author {name: 'Stephen King', nationality: 'American', books_written: 65})
+CREATE (a3:Author {name: 'Agatha Christie', nationality: 'British', books_written: 85})
+CREATE (a4:Author {name: 'R.K. Narayan', nationality: 'Indian', books_written: 35})
+CREATE (a5:Author {name: 'Chetan Bhagat', nationality: 'Indian', books_written: 8})
+// Create Publishers
+CREATE (p1:Publisher {name: 'Penguin', founded: 1935, country: 'UK'})
+CREATE (p2:Publisher {name: 'HarperCollins', founded: 1989, country: 'USA'})
+CREATE (p3:Publisher {name: 'Sage', founded: 1965, country: 'USA'})
+CREATE (p4:Publisher {name: 'Navneet', founded: 1959, country: 'India'})
+CREATE (p5:Publisher {name: 'NCERT', founded: 1961, country: 'India'})
+// Create Books
+CREATE (b1:Book {title: 'Harry Potter', genre: 'Fantasy', pages: 320, rating: 4.8})
+CREATE (b2:Book {title: 'The Shining', genre: 'Horror', pages: 447, rating: 4.7})
+CREATE (b3:Book {title: 'Murder on Orient Express', genre: 'Mystery', pages: 256, rating: 4.6})
+CREATE (b4:Book {title: 'Malgudi Days', genre: 'Fiction', pages: 280, rating: 4.5})
+CREATE (b5:Book {title: 'Five Point Someone', genre: 'Fiction', pages: 270, rating: 4.2})
+CREATE (b6:Book {title: 'Comics Collection', genre: 'Comics', pages: 120, rating: 4.0})
+// Create Readers
+CREATE (r1:Reader {name: 'Rahul Sharma', age: 25, city: 'Mumbai'})
+CREATE (r2:Reader {name: 'Priya Patel', age: 22, city: 'Delhi'})
+CREATE (r3:Reader {name: 'Amit Kumar', age: 30, city: 'Bangalore'})
+CREATE (r4:Reader {name: 'Sneha Singh', age: 28, city: 'Pune'})
+CREATE (r5:Reader {name: 'Raj Verma', age: 35, city: 'Chennai'})
+// Create Relationships - Authors wrote Books
+CREATE (a1)-[:WROTE {year: 1997}]->(b1)
+CREATE (a2)-[:WROTE {year: 1977}]->(b2)
+CREATE (a3)-[:WROTE {year: 1934}]->(b3)
+CREATE (a4)-[:WROTE {year: 1943}]->(b4)
+CREATE (a5)-[:WROTE {year: 2004}]->(b5)
+CREATE (a1)-[:WROTE {year: 2010}]->(b6)
+// Create Relationships - Publishers published Books
+CREATE (p1)-[:PUBLISHED]->(b1)
+CREATE (p2)-[:PUBLISHED]->(b2)
+CREATE (p3)-[:PUBLISHED]->(b3)
+CREATE (p4)-[:PUBLISHED]->(b4)
+CREATE (p5)-[:PUBLISHED]->(b5)
+CREATE (p1)-[:PUBLISHED]->(b6)
+// Create Relationships - Readers read Books
+CREATE (r1)-[:READ {rating: 5, date: '2023-01-15'}]->(b1)
+CREATE (r1)-[:READ {rating: 4, date: '2023-02-20'}]->(b2)
+CREATE (r2)-[:READ {rating: 3, date: '2023-03-10'}]->(b1)
+CREATE (r3)-[:READ {rating: 5, date: '2023-01-25'}]->(b3)
+CREATE (r4)-[:READ {rating: 4, date: '2023-02-15'}]->(b4)
+CREATE (r5)-[:READ {rating: 3, date: '2023-03-20'}]->(b5)
+CREATE (r2)-[:READ {rating: 4, date: '2023-04-05'}]->(b6)
+// Create Relationships - Recommendations
+CREATE (r1)-[:RECOMMENDED {to: 'friends', date: '2023-01-20'}]->(b1)
+CREATE (r3)-[:RECOMMENDED {to: 'family', date: '2023-01-30'}]->(b3)
+// Query a: List names of authors who wrote 'Comics'
+MATCH (a:Author)-[:WROTE]->(b:Book {genre: 'Comics'})
+RETURN a.name
+// Query b: Count readers of book published by 'Sage'
+MATCH (r:Reader)-[:READ]->(b:Book)<-[:PUBLISHED]-(p:Publisher {name: 'Sage'})
+RETURN COUNT(r) AS reader_count
+// Query c: List all publishers whose name starts with 'N'
+MATCH (p:Publisher)
+WHERE p.name STARTS WITH 'N'
+RETURN p.name
+// Query d: List people who gave rating >=3 for books
+
+MATCH (r:Reader)-[read:READ]->(b:Book)
+WHERE read.rating >= 3
+RETURN r.name, b.title, read.rating
+
+Slip 18 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2D Transformations</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+flex-direction: column;
+gap: 50px;
+}
+.image-container {
+text-align: center;
+}
+.original {
+width: 200px;
+height: 150px;
+background-color: #3498db;
+margin: 20px;
+display: inline-block;
+}
+.rotate {
+width: 200px;
+height: 150px;
+background-color: #e74c3c;
+margin: 20px;
+display: inline-block;
+transform: rotate(45deg);
+}
+.scale {
+width: 200px;
+height: 150px;
+background-color: #2ecc71;
+margin: 20px;
+display: inline-block;
+transform: scale(1.5);
+}
+.translate {
+width: 200px;
+height: 150px;
+background-color: #f39c12;
+margin: 20px;
+display: inline-block;
+transform: translate(50px, 30px);
+}
+.label {
+font-family: Arial, sans-serif;
+font-weight: bold;
+margin-top: 10px;
+}
+</style>
+</head>
+<body>
+<div class="image-container">
+<div class="original"></div>
+<div class="label">Original</div>
+</div>
+<div class="image-container">
+
+<div class="rotate"></div>
+<div class="label">Rotate 45°</div>
+</div>
+<div class="image-container">
+<div class="scale"></div>
+<div class="label">Scale 1.5x</div>
+</div>
+<div class="image-container">
+<div class="translate"></div>
+<div class="label">Translate (50px, 30px)</div>
+</div>
+</body>
+</html>
+
+Slip 18 — Q2 Solution (Neo4j (Cypher))
+// Create Doctors
+CREATE (d1:Doctor {name: 'Dr. Deshmukh', specialization: 'Orthopedic', experience: 15, area:
+'Pune'})
+CREATE (d2:Doctor {name: 'Dr. Sharma', specialization: 'Pediatric', experience: 12, area: 'Pune'})
+CREATE (d3:Doctor {name: 'Dr. Verma', specialization: 'Gynaec', experience: 20, area: 'Mumbai'})
+CREATE (d4:Doctor {name: 'Dr. Patel', specialization: 'Heart Specialist', experience: 18, area:
+'Pune'})
+CREATE (d5:Doctor {name: 'Dr. Kumar', specialization: 'ENT', experience: 10, area: 'Nashik'})
+CREATE (d6:Doctor {name: 'Dr. Joshi', specialization: 'Orthopedic', experience: 8, area: 'Seren
+Medows'})
+CREATE (d7:Doctor {name: 'Dr. Singh', specialization: 'Pediatric', experience: 14, area: 'Seren
+Medows'})
+// Create Hospitals
+CREATE (h1:Hospital {name: 'Ruby Hall Clinic', location: 'Pune', beds: 500})
+CREATE (h2:Hospital {name: 'Apollo Hospital', location: 'Mumbai', beds: 800})
+CREATE (h3:Hospital {name: 'Sassoon Hospital', location: 'Pune', beds: 600})
+CREATE (h4:Hospital {name: 'Medova Hospital', location: 'Seren Medows', beds: 300})
+CREATE (h5:Hospital {name: 'City Hospital', location: 'Nashik', beds: 400})
+// Create Patients
+CREATE (p1:Patient {name: 'Rahul Mehta', age: 45, city: 'Pune'})
+CREATE (p2:Patient {name: 'Priya Shah', age: 32, city: 'Mumbai'})
+CREATE (p3:Patient {name: 'Amit Verma', age: 28, city: 'Pune'})
+CREATE (p4:Patient {name: 'Sneha Kumar', age: 35, city: 'Seren Medows'})
+CREATE (p5:Patient {name: 'Raj Patel', age: 50, city: 'Nashik'})
+// Create Relationships - Doctor Visits Hospitals
+CREATE (d1)-[:VISITS]->(h1)
+CREATE (d1)-[:VISITS]->(h3)
+CREATE (d2)-[:VISITS]->(h1)
+CREATE (d2)-[:VISITS]->(h4)
+CREATE (d3)-[:VISITS]->(h2)
+CREATE (d4)-[:VISITS]->(h1)
+CREATE (d4)-[:VISITS]->(h3)
+CREATE (d5)-[:VISITS]->(h5)
+CREATE (d6)-[:VISITS]->(h4)
+CREATE (d7)-[:VISITS]->(h4)
+// Create Relationships - Patient Reviews
+CREATE (p1)-[:REVIEWED {rating: 5, comment: 'Excellent treatment', date: '2023-01-15'}]->(d1)
+CREATE (p2)-[:REVIEWED {rating: 4, comment: 'Good doctor', date: '2023-02-20'}]->(d3)
+CREATE (p3)-[:REVIEWED {rating: 5, comment: 'Very professional', date: '2023-03-10'}]->(d2)
+CREATE (p4)-[:REVIEWED {rating: 4, comment: 'Friendly approach', date: '2023-01-25'}]->(d7)
+CREATE (p5)-[:REVIEWED {rating: 3, comment: 'Average service', date: '2023-02-15'}]->(d5)
+// Create Relationships - Recommendations
+CREATE (p1)-[:RECOMMENDED {to: 'family', date: '2023-01-20'}]->(d1)
+CREATE (p3)-[:RECOMMENDED {to: 'friends', date: '2023-03-15'}]->(d2)
+CREATE (p4)-[:RECOMMENDED {to: 'neighbors', date: '2023-01-30'}]->(d7)
+// Query a: List Orthopedic doctors in Pune area
+MATCH (d:Doctor {specialization: 'Orthopedic', area: 'Pune'})
+RETURN d.name, d.experience
+// Query b: List doctors who have specialization in Pediatric
+MATCH (d:Doctor {specialization: 'Pediatric'})
+RETURN d.name, d.area, d.experience
+// Query c: List most recommended Pediatrics in Seren Medows
+MATCH (d:Doctor {specialization: 'Pediatric', area: 'Seren Medows'})<-[:RECOMMENDED]-(p:Patient)
+WITH d, COUNT(p) AS recommendation_count
+RETURN d.name, recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1
+// Query d: List doctors who visit more than 2 hospitals
+MATCH (d:Doctor)-[:VISITS]->(h:Hospital)
+WITH d, COUNT(h) AS hospital_count
+WHERE hospital_count > 2
+RETURN d.name, hospital_count
+
+Slip 19 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Progress</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+flex-direction: column;
+gap: 20px;
+}
+.progress-container {
+width: 300px;
+background-color: #ddd;
+border-radius: 5px;
+overflow: hidden;
+}
+.progress-bar {
+width: 0%;
+height: 30px;
+background-color: #4CAF50;
+text-align: center;
+line-height: 30px;
+color: white;
+transition: width 1s, background-color 3s;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+}
+button:hover {
+background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+<button onclick="startDownload()">Start Download</button>
+<div class="progress-container">
+<div id="progressBar" class="progress-bar">0%</div>
+</div>
+<script>
+let progress = 0;
+let colorChangeCount = 0;
+const colors = ['#4CAF50', '#2196F3', '#FF9800', '#F44336', '#9C27B0'];
+function startDownload() {
+progress = 0;
+colorChangeCount = 0;
+updateProgress();
+const interval = setInterval(() => {
+progress += 10;
+updateProgress();
+if (progress >= 100) {
+
+clearInterval(interval);
+}
+}, 1000);
+// Change color every 3 seconds
+setInterval(() => {
+if (colorChangeCount < colors.length) {
+document.getElementById('progressBar').style.backgroundColor =
+colors[colorChangeCount];
+colorChangeCount++;
+}
+}, 3000);
+}
+function updateProgress() {
+const progressBar = document.getElementById('progressBar');
+progressBar.style.width = progress + '%';
+progressBar.textContent = progress + '%';
+}
+</script>
+</body>
+</html>
+
+Slip 19 — Q2 Solution (Neo4j (Cypher))
+// Create Laptop Brands
+CREATE (lb1:LaptopBrand {name: 'DELL', country: 'USA', founded: 1984})
+CREATE (lb2:LaptopBrand {name: 'HP', country: 'USA', founded: 1939})
+CREATE (lb3:LaptopBrand {name: 'Lenovo', country: 'China', founded: 1984})
+CREATE (lb4:LaptopBrand {name: 'Apple', country: 'USA', founded: 1976})
+CREATE (lb5:LaptopBrand {name: 'Asus', country: 'Taiwan', founded: 1989})
+// Create Laptop Models
+CREATE (lm1:LaptopModel {model: 'XPS 13', ram: '16GB', storage: '512GB SSD', processor: 'Intel i7',
+price: 120000})
+CREATE (lm2:LaptopModel {model: 'Pavilion', ram: '8GB', storage: '256GB SSD', processor: 'Intel i5',
+price: 60000})
+CREATE (lm3:LaptopModel {model: 'ThinkPad', ram: '16GB', storage: '1TB SSD', processor: 'Intel i7',
+price: 90000})
+CREATE (lm4:LaptopModel {model: 'MacBook Pro', ram: '16GB', storage: '512GB SSD', processor: 'M2',
+price: 150000})
+CREATE (lm5:LaptopModel {model: 'ZenBook', ram: '8GB', storage: '512GB SSD', processor: 'Intel i5',
+price: 70000})
+// Create Customers
+CREATE (c1:Customer {name: 'Rahul Sharma', email: 'rahul@example.com', phone: '9876543210', city:
+'Mumbai'})
+CREATE (c2:Customer {name: 'Priya Patel', email: 'priya@example.com', phone: '9876543211', city:
+'Delhi'})
+CREATE (c3:Customer {name: 'Amit Kumar', email: 'amit@example.com', phone: '9876543212', city:
+'Bangalore'})
+CREATE (c4:Customer {name: 'Sneha Singh', email: 'sneha@example.com', phone: '9876543213', city:
+'Pune'})
+CREATE (c5:Customer {name: 'Raj Verma', email: 'raj@example.com', phone: '9876543214', city:
+'Chennai'})
+// Create Purchases
+CREATE (p1:Purchase {purchase_id: 'P001', date: '2023-01-26', amount: 120000, payment_method:
+'Credit Card'})
+CREATE (p2:Purchase {purchase_id: 'P002', date: '2023-02-15', amount: 60000, payment_method: 'Debit
+Card'})
+CREATE (p3:Purchase {purchase_id: 'P003', date: '2023-01-26', amount: 90000, payment_method: 'UPI'})
+CREATE (p4:Purchase {purchase_id: 'P004', date: '2023-03-10', amount: 150000, payment_method:
+'Credit Card'})
+CREATE (p5:Purchase {purchase_id: 'P005', date: '2023-02-20', amount: 70000, payment_method:
+'Cash'})
+// Create Relationships - Brands manufacture Models
+CREATE (lb1)-[:MANUFACTURES]->(lm1)
+CREATE (lb2)-[:MANUFACTURES]->(lm2)
+CREATE (lb3)-[:MANUFACTURES]->(lm3)
+CREATE (lb4)-[:MANUFACTURES]->(lm4)
+CREATE (lb5)-[:MANUFACTURES]->(lm5)
+// Create Relationships - Customers make Purchases
+CREATE (c1)-[:MADE_PURCHASE]->(p1)
+CREATE (p1)-[:FOR_LAPTOP]->(lm1)
+CREATE (c2)-[:MADE_PURCHASE]->(p2)
+CREATE (p2)-[:FOR_LAPTOP]->(lm2)
+CREATE (c3)-[:MADE_PURCHASE]->(p3)
+CREATE (p3)-[:FOR_LAPTOP]->(lm3)
+CREATE (c4)-[:MADE_PURCHASE]->(p4)
+CREATE (p4)-[:FOR_LAPTOP]->(lm4)
+CREATE (c5)-[:MADE_PURCHASE]->(p5)
+CREATE (p5)-[:FOR_LAPTOP]->(lm5)
+// Create Relationships - Ratings
+CREATE (c1)-[:RATED {rating: 5, comment: 'Excellent performance', date: '2023-01-30'}]->(lm1)
+CREATE (c2)-[:RATED {rating: 4, comment: 'Good value for money', date: '2023-02-20'}]->(lm2)
+CREATE (c3)-[:RATED {rating: 4, comment: 'Reliable and durable', date: '2023-01-30'}]->(lm3)
+CREATE (c4)-[:RATED {rating: 5, comment: 'Best in class', date: '2023-03-15'}]->(lm4)
+CREATE (c5)-[:RATED {rating: 3, comment: 'Average performance', date: '2023-02-25'}]->(lm5)
+// Create Relationships - Recommendations
+CREATE (c1)-[:RECOMMENDED {to: 'colleagues', date: '2023-02-01'}]->(lm1)
+CREATE (c3)-[:RECOMMENDED {to: 'friends', date: '2023-02-05'}]->(lm3)
+
+CREATE (c4)-[:RECOMMENDED {to: 'family', date: '2023-03-20'}]->(lm4)
+// Query a: List the characteristics of laptops
+MATCH (lm:LaptopModel)
+RETURN lm.model, lm.ram, lm.storage, lm.processor, lm.price
+// Query b: List name of customers who bought a 'DELL' company laptop
+MATCH (c:Customer)-[:MADE_PURCHASE]->(p:Purchase)-[:FOR_LAPTOP]->(lm:LaptopModel)<-[:MANUFACTURES](lb:LaptopBrand {name: 'DELL'})
+RETURN c.name, lm.model, p.date
+// Query c: List customers who purchased a device on '26/01/2023'
+MATCH (c:Customer)-[:MADE_PURCHASE]->(p:Purchase {date:
+'2023-01-26'})-[:FOR_LAPTOP]->(lm:LaptopModel)
+RETURN c.name, lm.model, p.amount
+// Query d: List the most recommended device
+MATCH (c:Customer)-[r:RECOMMENDED]->(lm:LaptopModel)
+WITH lm, COUNT(r) AS recommendation_count
+RETURN lm.model, recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1
+
+Slip 20 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Download Progress</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+flex-direction: column;
+gap: 20px;
+}
+.progress-container {
+width: 300px;
+background-color: #ddd;
+border-radius: 5px;
+overflow: hidden;
+}
+.progress-bar {
+width: 0%;
+height: 30px;
+background-color: #4CAF50;
+text-align: center;
+line-height: 30px;
+color: white;
+transition: width 1s;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+}
+button:hover {
+background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+<button onclick="startDownload()">Start Download</button>
+<div class="progress-container">
+<div id="progressBar" class="progress-bar">0%</div>
+</div>
+<script>
+function startDownload() {
+let progress = 0;
+const progressBar = document.getElementById('progressBar');
+const interval = setInterval(() => {
+progress += 5;
+progressBar.style.width = progress + '%';
+progressBar.textContent = progress + '%';
+if (progress >= 100) {
+clearInterval(interval);
+alert('Download completed');
+}
+
+}, 1000);
+}
+</script>
+</body>
+</html>
+
+Slip 20 — Q2 Solution (Neo4j (Cypher))
+// Create Plant Types
+CREATE (pt1:PlantType {type: 'Flowering', category: 'Ornamental', description: 'Plants that produce
+flowers'})
+CREATE (pt2:PlantType {type: 'Foliage', category: 'Ornamental', description: 'Plants grown for
+decorative leaves'})
+CREATE (pt3:PlantType {type: 'Creepers', category: 'Climbing', description: 'Plants that grow along
+the ground or climb'})
+CREATE (pt4:PlantType {type: 'Succulents', category: 'Desert', description: 'Plants with thick
+fleshy tissues'})
+CREATE (pt5:PlantType {type: 'Herbs', category: 'Medicinal', description: 'Plants used for culinary
+and medicinal purposes'})
+// Create Plants
+CREATE (p1:Plant {name: 'Rose', price: 200, quantity: 1000, sunlight: 'Full', water: 'Moderate'})
+CREATE (p2:Plant {name: 'Jasmine', price: 150, quantity: 800, sunlight: 'Partial', water:
+'Moderate'})
+CREATE (p3:Plant {name: 'Money Plant', price: 100, quantity: 600, sunlight: 'Low', water: 'Low'})
+CREATE (p4:Plant {name: 'Aloe Vera', price: 180, quantity: 400, sunlight: 'Full', water: 'Low'})
+CREATE (p5:Plant {name: 'Tulsi', price: 120, quantity: 900, sunlight: 'Full', water: 'Moderate'})
+CREATE (p6:Plant {name: 'Bougainvillea', price: 250, quantity: 300, sunlight: 'Full', water: 'Low'})
+// Create Suppliers
+CREATE (s1:Supplier {name: 'Green Thumb Suppliers', contact: '9876543210', city: 'Pune', rating:
+4.5})
+CREATE (s2:Supplier {name: 'Nature\'s Best', contact: '9876543211', city: 'Mumbai', rating: 4.2})
+CREATE (s3:Supplier {name: 'Plant Paradise', contact: '9876543212', city: 'Bangalore', rating: 4.7})
+CREATE (s4:Supplier {name: 'Garden Glory', contact: '9876543213', city: 'Delhi', rating: 4.0})
+// Create Customers
+CREATE (c1:Customer {name: 'Rahul Mehta', phone: '9876543201', email: 'rahul@example.com',
+join_date: '2023-01-15'})
+CREATE (c2:Customer {name: 'Priya Shah', phone: '9876543202', email: 'priya@example.com', join_date:
+'2023-02-20'})
+CREATE (c3:Customer {name: 'Amit Verma', phone: '9876543203', email: 'amit@example.com', join_date:
+'2023-03-10'})
+// Create Sales
+CREATE (sa1:Sale {sale_id: 'S001', date: '2023-10-25', quantity: 50, amount: 10000})
+CREATE (sa2:Sale {sale_id: 'S002', date: '2023-10-26', quantity: 30, amount: 7500})
+CREATE (sa3:Sale {sale_id: 'S003', date: '2023-10-24', quantity: 80, amount: 16000})
+// Create Relationships - Plant Types
+CREATE (p1)-[:IS_TYPE]->(pt1)
+CREATE (p2)-[:IS_TYPE]->(pt1)
+CREATE (p3)-[:IS_TYPE]->(pt3)
+CREATE (p4)-[:IS_TYPE]->(pt4)
+CREATE (p5)-[:IS_TYPE]->(pt5)
+CREATE (p6)-[:IS_TYPE]->(pt1)
+// Create Relationships - Suppliers supply Plants
+CREATE (s1)-[:SUPPLIES {quantity: 500, date: '2023-10-20'}]->(p1)
+CREATE (s1)-[:SUPPLIES {quantity: 400, date: '2023-10-22'}]->(p2)
+CREATE (s2)-[:SUPPLIES {quantity: 300, date: '2023-10-21'}]->(p3)
+CREATE (s3)-[:SUPPLIES {quantity: 200, date: '2023-10-23'}]->(p4)
+CREATE (s4)-[:SUPPLIES {quantity: 450, date: '2023-10-19'}]->(p5)
+CREATE (s1)-[:SUPPLIES {quantity: 150, date: '2023-10-24'}]->(p6)
+// Create Relationships - Customer Purchases
+CREATE (c1)-[:MADE_PURCHASE]->(sa1)
+CREATE (sa1)-[:INCLUDES_PLANT]->(p1)
+CREATE (c2)-[:MADE_PURCHASE]->(sa2)
+CREATE (sa2)-[:INCLUDES_PLANT]->(p2)
+CREATE (c3)-[:MADE_PURCHASE]->(sa3)
+CREATE (sa3)-[:INCLUDES_PLANT]->(p3)
+// Create Relationships - Ratings
+CREATE (c1)-[:RATED {rating: 5, comment: 'Excellent quality plants', date: '2023-10-26'}]->(p1)
+CREATE (c2)-[:RATED {rating: 4, comment: 'Good service', date: '2023-10-27'}]->(p2)
+CREATE (c3)-[:RATED {rating: 5, comment: 'Healthy plants', date: '2023-10-25'}]->(p3)
+// Query a: List the types of plants from your graph model
+
+MATCH (pt:PlantType)
+RETURN pt.type, pt.category, pt.description
+// Query b: List the popular flowering plants
+MATCH (p:Plant)-[:IS_TYPE]->(pt:PlantType {type: 'Flowering'})
+RETURN p.name, p.price, p.quantity
+ORDER BY p.quantity DESC
+// Query c: List names of plants sold where quantity > 500 in last 2 days
+MATCH (s:Sale {date: '2023-10-26'})-[:INCLUDES_PLANT]->(p:Plant)
+WHERE s.quantity > 50
+RETURN p.name, s.quantity, s.date
+// Query d: List names of suppliers in decreasing order who supplies 'Creepers'
+MATCH (s:Supplier)-[sup:SUPPLIES]->(p:Plant)-[:IS_TYPE]->(pt:PlantType {type: 'Creepers'})
+RETURN s.name, sup.quantity, sup.date
+ORDER BY sup.quantity DESC
+
+Slip 21 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Registration Form</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+padding: 20px;
+}
+.form-container {
+background: white;
+padding: 20px;
+border-radius: 8px;
+max-width: 600px;
+margin: 0 auto;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+.form-group {
+margin-bottom: 15px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+}
+.required {
+color: red;
+}
+input, select, textarea {
+width: 100%;
+padding: 8px;
+border: 1px solid #ddd;
+border-radius: 4px;
+box-sizing: border-box;
+}
+.required-field {
+border-left: 3px solid red;
+background-color: #fff5f5;
+}
+.message {
+color: green;
+font-weight: bold;
+text-align: center;
+margin: 10px 0;
+padding: 10px;
+background-color: #d4edda;
+border-radius: 4px;
+}
+button {
+padding: 10px 20px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+width: 100%;
+}
+button:hover {
+background-color: #0056b3;
+
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h1>Student Registration Form</h1>
+<div class="message">Please fill all required fields marked with <span
+class="required">*</span></div>
+<form>
+<div class="form-group">
+<label>Full Name <span class="required">*</span></label>
+<input type="text" class="required-field" required>
+</div>
+<div class="form-group">
+<label>Email Address <span class="required">*</span></label>
+<input type="email" class="required-field" required>
+</div>
+<div class="form-group">
+<label>Phone Number <span class="required">*</span></label>
+<input type="tel" class="required-field" pattern="[0-9]{10}" required>
+</div>
+<div class="form-group">
+<label>Date of Birth <span class="required">*</span></label>
+<input type="date" class="required-field" required>
+</div>
+<div class="form-group">
+<label>Select Course</label>
+<select>
+<option value="">Choose a course</option>
+<option value="cs">Computer Science</option>
+<option value="eng">Engineering</option>
+<option value="mba">MBA</option>
+</select>
+</div>
+<div class="form-group">
+<label>Address</label>
+<textarea rows="3"></textarea>
+</div>
+<button type="submit">Register</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 21 — Q2 Solution (Neo4j (Cypher))
+// Create Medicine Brands
+CREATE (mb1:MedicineBrand {name: 'Dr. Reddy', country: 'India', established: 1984})
+CREATE (mb2:MedicineBrand {name: 'Cipla', country: 'India', established: 1935})
+CREATE (mb3:MedicineBrand {name: 'SunPharma', country: 'India', established: 1983})
+CREATE (mb4:MedicineBrand {name: 'Pfizer', country: 'USA', established: 1849})
+CREATE (mb5:MedicineBrand {name: 'Novartis', country: 'Switzerland', established: 1996})
+// Create Medicine Types
+CREATE (mt1:MedicineType {type: 'Tablet', description: 'Solid dosage form'})
+CREATE (mt2:MedicineType {type: 'Syrup', description: 'Liquid dosage form'})
+CREATE (mt3:MedicineType {type: 'Powder', description: 'Powder form'})
+CREATE (mt4:MedicineType {type: 'Capsule', description: 'Gelatin capsules'})
+CREATE (mt5:MedicineType {type: 'Injection', description: 'Injectable form'})
+// Create Medicines
+CREATE (m1:Medicine {name: 'Paracetamol', usage_percentage: 95, state: 'High Use'})
+CREATE (m2:Medicine {name: 'Amoxicillin', usage_percentage: 75, state: 'Medium Use'})
+CREATE (m3:Medicine {name: 'Vitamin C', usage_percentage: 60, state: 'Medium Use'})
+CREATE (m4:Medicine {name: 'Ibuprofen', usage_percentage: 45, state: 'Low Use'})
+CREATE (m5:Medicine {name: 'Cetirizine', usage_percentage: 92, state: 'High Use'})
+CREATE (m6:Medicine {name: 'Aspirin', usage_percentage: 40, state: 'Low Use'})
+// Create States
+CREATE (s1:State {name: 'Rajasthan', population: 80000000, region: 'North'})
+CREATE (s2:State {name: 'Gujarat', population: 70000000, region: 'West'})
+CREATE (s3:State {name: 'Maharashtra', population: 120000000, region: 'West'})
+CREATE (s4:State {name: 'Tamil Nadu', population: 75000000, region: 'South'})
+CREATE (s5:State {name: 'Uttar Pradesh', population: 230000000, region: 'North'})
+// Create Relationships - Brands manufacture Medicines
+CREATE (mb1)-[:MANUFACTURES]->(m1)
+CREATE (mb2)-[:MANUFACTURES]->(m2)
+CREATE (mb3)-[:MANUFACTURES]->(m3)
+CREATE (mb4)-[:MANUFACTURES]->(m4)
+CREATE (mb5)-[:MANUFACTURES]->(m5)
+CREATE (mb1)-[:MANUFACTURES]->(m6)
+// Create Relationships - Medicine Types
+CREATE (m1)-[:IS_TYPE]->(mt1)
+CREATE (m2)-[:IS_TYPE]->(mt1)
+CREATE (m3)-[:IS_TYPE]->(mt1)
+CREATE (m4)-[:IS_TYPE]->(mt1)
+CREATE (m5)-[:IS_TYPE]->(mt1)
+CREATE (m6)-[:IS_TYPE]->(mt1)
+// Create Relationships - Medicine Usage in States
+CREATE (m1)-[:USED_IN {percentage: 98}]->(s1)
+CREATE (m1)-[:USED_IN {percentage: 96}]->(s2)
+CREATE (m2)-[:USED_IN {percentage: 80}]->(s1)
+CREATE (m2)-[:USED_IN {percentage: 70}]->(s2)
+CREATE (m3)-[:USED_IN {percentage: 65}]->(s1)
+CREATE (m4)-[:USED_IN {percentage: 50}]->(s2)
+CREATE (m5)-[:USED_IN {percentage: 95}]->(s1)
+CREATE (m5)-[:USED_IN {percentage: 90}]->(s2)
+CREATE (m6)-[:USED_IN {percentage: 35}]->(s1)
+// Query a: List names of different medicines considered in your graph
+MATCH (m:Medicine)
+RETURN m.name, m.usage_percentage, m.state
+ORDER BY m.usage_percentage DESC
+// Query b: List medicines that are highly Used in Rajasthan
+MATCH (m:Medicine {state: 'High Use'})-[:USED_IN]->(s:State {name: 'Rajasthan'})
+RETURN m.name, m.usage_percentage
+// Query c: List highly used tablet in Gujarat
+MATCH (m:Medicine {state: 'High Use'})-[:IS_TYPE]->(mt:MedicineType {type:
+'Tablet'})-[:USED_IN]->(s:State {name: 'Gujarat'})
+RETURN m.name, m.usage_percentage
+ORDER BY m.usage_percentage DESC
+LIMIT 1
+
+// Query d: List medicine names manufacturing 'Powder'
+MATCH (mb:MedicineBrand)-[:MANUFACTURES]->(m:Medicine)-[:IS_TYPE]->(mt:MedicineType {type:
+'Powder'})
+RETURN m.name, mb.name
+
+Slip 22 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Text Effects</title>
+<style>
+body {
+display: flex;
+justify-content: center;
+align-items: center;
+height: 100vh;
+background-color: #f0f0f0;
+margin: 0;
+flex-direction: column;
+gap: 30px;
+}
+.text-3d {
+font-family: 'Arial', sans-serif;
+font-size: 4em;
+font-weight: bold;
+color: #3498db;
+text-shadow:
+3px 3px 0 #2980b9,
+6px 6px 0 #1c5a7d,
+9px 9px 0 #0f2f3f;
+transform: perspective(500px) rotateX(30deg);
+}
+.text-shadow {
+font-family: 'Arial', sans-serif;
+font-size: 3em;
+color: #e74c3c;
+text-shadow:
+2px 2px 4px rgba(0,0,0,0.5),
+4px 4px 6px rgba(0,0,0,0.3),
+6px 6px 8px rgba(0,0,0,0.1);
+}
+.text-overflow {
+font-family: 'Arial', sans-serif;
+font-size: 2em;
+width: 200px;
+white-space: nowrap;
+overflow: hidden;
+text-overflow: ellipsis;
+border: 1px solid #ddd;
+padding: 10px;
+background-color: white;
+}
+.wordwrap {
+font-family: 'Arial', sans-serif;
+font-size: 1.2em;
+width: 150px;
+word-wrap: break-word;
+border: 1px solid #ddd;
+padding: 10px;
+background-color: white;
+}
+</style>
+</head>
+<body>
+<div class="text-3d">3D TEXT</div>
+<div class="text-shadow">SHADOW TEXT</div>
+<div class="text-overflow">This is a very long text that will be truncated with ellipsis</div>
+<div class="wordwrap">Supercalifragilisticexpialidocious</div>
+</body>
+</html>
+
+Slip 22 — Q2 Solution (Neo4j (Cypher))
+// Create Car Models
+CREATE (cm1:CarModel {name: 'Honda City', type: 'Sedan', price: 1200000, fuel: 'Petrol'})
+CREATE (cm2:CarModel {name: 'Skoda', type: 'Sedan', price: 1500000, fuel: 'Diesel'})
+CREATE (cm3:CarModel {name: 'Creta', type: 'SUV', price: 1100000, fuel: 'Petrol'})
+CREATE (cm4:CarModel {name: 'Swift', type: 'Hatchback', price: 700000, fuel: 'Petrol'})
+CREATE (cm5:CarModel {name: 'Ertiga', type: 'MPV', price: 900000, fuel: 'Diesel'})
+// Create Sales Staff
+CREATE (ss1:SalesStaff {name: 'Mr. Narayan', experience: 8, phone: '9876543210'})
+CREATE (ss2:SalesStaff {name: 'Ms. Priya', experience: 5, phone: '9876543211'})
+CREATE (ss3:SalesStaff {name: 'Mr. Sharma', experience: 10, phone: '9876543212'})
+// Create Sections
+CREATE (sec1:Section {name: 'Sedan Section', location: 'Ground Floor'})
+CREATE (sec2:Section {name: 'SUV Section', location: 'First Floor'})
+CREATE (sec3:Section {name: 'Hatchback Section', location: 'Ground Floor'})
+CREATE (sec4:Section {name: 'MPV Section', location: 'First Floor'})
+// Create Customers
+CREATE (c1:Customer {name: 'Rahul Mehta', phone: '9876543201', email: 'rahul@example.com'})
+CREATE (c2:Customer {name: 'Priya Shah', phone: '9876543202', email: 'priya@example.com'})
+CREATE (c3:Customer {name: 'Amit Verma', phone: '9876543203', email: 'amit@example.com'})
+CREATE (c4:Customer {name: 'Sneha Kumar', phone: '9876543204', email: 'sneha@example.com'})
+// Create Enquiries
+CREATE (e1:Enquiry {enquiry_id: 'E001', date: '2023-10-15', status: 'Pending'})
+CREATE (e2:Enquiry {enquiry_id: 'E002', date: '2023-10-16', status: 'Pending'})
+CREATE (e3:Enquiry {enquiry_id: 'E003', date: '2023-10-17', status: 'Converted'})
+// Create Purchases
+CREATE (p1:Purchase {purchase_id: 'P001', date: '2023-10-20', amount: 1200000})
+CREATE (p2:Purchase {purchase_id: 'P002', date: '2023-10-25', amount: 1100000})
+// Create Relationships - Sections have Car Models
+CREATE (sec1)-[:DISPLAYS]->(cm1)
+CREATE (sec1)-[:DISPLAYS]->(cm2)
+CREATE (sec2)-[:DISPLAYS]->(cm3)
+CREATE (sec3)-[:DISPLAYS]->(cm4)
+CREATE (sec4)-[:DISPLAYS]->(cm5)
+// Create Relationships - Staff handles Sections
+CREATE (ss1)-[:HANDLES]->(sec1)
+CREATE (ss1)-[:HANDLES]->(sec2)
+CREATE (ss2)-[:HANDLES]->(sec3)
+CREATE (ss3)-[:HANDLES]->(sec4)
+// Create Relationships - Customer Enquiries
+CREATE (c1)-[:MADE_ENQUIRY]->(e1)
+CREATE (e1)-[:FOR_CAR]->(cm1)
+CREATE (c2)-[:MADE_ENQUIRY]->(e2)
+CREATE (e2)-[:FOR_CAR]->(cm3)
+CREATE (c3)-[:MADE_ENQUIRY]->(e3)
+CREATE (e3)-[:FOR_CAR]->(cm4)
+// Create Relationships - Customer Purchases
+CREATE (c3)-[:MADE_PURCHASE]->(p1)
+CREATE (p1)-[:FOR_CAR]->(cm4)
+CREATE (c4)-[:MADE_PURCHASE]->(p2)
+CREATE (p2)-[:FOR_CAR]->(cm3)
+// Query a: List types of cars available in the showroom
+MATCH (cm:CarModel)
+RETURN cm.name, cm.type, cm.price
+ORDER BY cm.price DESC
+// Query b: List sections handled by Mr. Narayan
+MATCH (ss:SalesStaff {name: 'Mr. Narayan'})-[:HANDLES]->(sec:Section)
+RETURN sec.name, sec.location
+// Query c: List customers who made only enquiry but not purchase
+MATCH (c:Customer)-[:MADE_ENQUIRY]->(e:Enquiry)
+
+WHERE NOT (c)-[:MADE_PURCHASE]->()
+RETURN c.name, e.enquiry_id, e.date
+// Query d: List highly sale car model
+MATCH (c:Customer)-[:MADE_PURCHASE]->(p:Purchase)-[:FOR_CAR]->(cm:CarModel)
+WITH cm, COUNT(p) AS sale_count
+RETURN cm.name, sale_count
+ORDER BY sale_count DESC
+LIMIT 1
+
+Slip 23 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Image Display</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+padding: 20px;
+background-color: #f0f0f0;
+}
+.image-container {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+margin-bottom: 40px;
+}
+.image-tile {
+width: 200px;
+height: 150px;
+background-color: #3498db;
+border: 2px solid #2980b9;
+border-radius: 8px;
+transition: transform 0.5s;
+}
+.rotation-container {
+display: flex;
+justify-content: center;
+align-items: center;
+gap: 50px;
+margin-top: 40px;
+}
+.rotate-image {
+width: 150px;
+height: 150px;
+background-color: #e74c3c;
+border-radius: 8px;
+transition: transform 1s;
+}
+.clockwise:hover {
+transform: rotate(360deg);
+}
+.anticlockwise:hover {
+transform: rotate(-360deg);
+}
+.controls {
+text-align: center;
+margin: 20px 0;
+}
+button {
+padding: 10px 20px;
+margin: 0 10px;
+background-color: #2ecc71;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+}
+</style>
+</head>
+<body>
+<h2>Image Tiles Display</h2>
+
+<div class="image-container">
+<div class="image-tile"></div>
+<div class="image-tile"></div>
+<div class="image-tile"></div>
+<div class="image-tile"></div>
+<div class="image-tile"></div>
+<div class="image-tile"></div>
+</div>
+<h2>Image Rotation</h2>
+<div class="controls">
+<button onclick="rotateClockwise()">Rotate Clockwise</button>
+<button onclick="rotateAnticlockwise()">Rotate Anticlockwise</button>
+</div>
+<div class="rotation-container">
+<div id="clockwiseImage" class="rotate-image clockwise"></div>
+<div id="anticlockwiseImage" class="rotate-image anticlockwise"></div>
+</div>
+<script>
+function rotateClockwise() {
+const image = document.getElementById('clockwiseImage');
+image.style.transform = 'rotate(360deg)';
+setTimeout(() => {
+image.style.transform = 'rotate(0deg)';
+}, 1000);
+}
+function rotateAnticlockwise() {
+const image = document.getElementById('anticlockwiseImage');
+image.style.transform = 'rotate(-360deg)';
+setTimeout(() => {
+image.style.transform = 'rotate(0deg)';
+}, 1000);
+}
+</script>
+</body>
+</html>
+
+Slip 23 — Q2 Solution (Neo4j (Cypher))
+// Create Vehicle Types
+CREATE (vt1:VehicleType {type: 'Two-Wheeler', description: 'Motorcycles and Scooters'})
+CREATE (vt2:VehicleType {type: 'Four-Wheeler', description: 'Cars and SUVs'})
+CREATE (vt3:VehicleType {type: 'Commercial', description: 'Trucks and Buses'})
+CREATE (vt4:VehicleType {type: 'Electric', description: 'Electric Vehicles'})
+// Create Vehicle Features
+CREATE (vf1:VehicleFeature {name: 'ABS', category: 'Safety'})
+CREATE (vf2:VehicleFeature {name: 'Airbags', category: 'Safety'})
+CREATE (vf3:VehicleFeature {name: 'GPS', category: 'Technology'})
+CREATE (vf4:VehicleFeature {name: 'Sunroof', category: 'Comfort'})
+CREATE (vf5:VehicleFeature {name: 'Climate Control', category: 'Comfort'})
+// Create Vehicles
+CREATE (v1:Vehicle {model: 'Activa', brand: 'Honda', price: 75000, fuel_efficiency: 60})
+CREATE (v2:Vehicle {model: 'Pulsar', brand: 'Bajaj', price: 120000, fuel_efficiency: 50})
+CREATE (v3:Vehicle {model: 'Swift', brand: 'Maruti', price: 650000, fuel_efficiency: 23})
+CREATE (v4:Vehicle {model: 'Creta', brand: 'Hyundai', price: 1100000, fuel_efficiency: 17})
+CREATE (v5:Vehicle {model: 'Nexon EV', brand: 'Tata', price: 1500000, fuel_efficiency: 312})
+// Create Customers
+CREATE (c1:Customer {name: 'Rahul Sharma', city: 'Mumbai', phone: '9876543201'})
+CREATE (c2:Customer {name: 'Priya Patel', city: 'Delhi', phone: '9876543202'})
+CREATE (c3:Customer {name: 'Amit Kumar', city: 'Bangalore', phone: '9876543203'})
+CREATE (c4:Customer {name: 'Sneha Singh', city: 'Pune', phone: '9876543204'})
+// Create Purchases
+CREATE (p1:Purchase {purchase_id: 'P001', date: '2023-10-15', amount: 75000})
+CREATE (p2:Purchase {purchase_id: 'P002', date: '2023-10-20', amount: 120000})
+CREATE (p3:Purchase {purchase_id: 'P003', date: '2023-10-25', amount: 650000})
+CREATE (p4:Purchase {purchase_id: 'P004', date: '2023-11-01', amount: 1100000})
+CREATE (p5:Purchase {purchase_id: 'P005', date: '2023-11-05', amount: 1500000})
+// Create Relationships - Vehicle Types
+CREATE (v1)-[:IS_TYPE]->(vt1)
+CREATE (v2)-[:IS_TYPE]->(vt1)
+CREATE (v3)-[:IS_TYPE]->(vt2)
+CREATE (v4)-[:IS_TYPE]->(vt2)
+CREATE (v5)-[:IS_TYPE]->(vt2)
+CREATE (v5)-[:IS_TYPE]->(vt4)
+// Create Relationships - Vehicle Features
+CREATE (v1)-[:HAS_FEATURE]->(vf1)
+CREATE (v2)-[:HAS_FEATURE]->(vf1)
+CREATE (v3)-[:HAS_FEATURE]->(vf1)
+CREATE (v3)-[:HAS_FEATURE]->(vf2)
+CREATE (v4)-[:HAS_FEATURE]->(vf1)
+CREATE (v4)-[:HAS_FEATURE]->(vf2)
+CREATE (v4)-[:HAS_FEATURE]->(vf3)
+CREATE (v4)-[:HAS_FEATURE]->(vf4)
+CREATE (v5)-[:HAS_FEATURE]->(vf1)
+CREATE (v5)-[:HAS_FEATURE]->(vf2)
+CREATE (v5)-[:HAS_FEATURE]->(vf3)
+CREATE (v5)-[:HAS_FEATURE]->(vf4)
+CREATE (v5)-[:HAS_FEATURE]->(vf5)
+// Create Relationships - Customer Purchases
+CREATE (c1)-[:MADE_PURCHASE]->(p1)
+CREATE (p1)-[:FOR_VEHICLE]->(v1)
+CREATE (c2)-[:MADE_PURCHASE]->(p2)
+CREATE (p2)-[:FOR_VEHICLE]->(v2)
+CREATE (c3)-[:MADE_PURCHASE]->(p3)
+CREATE (p3)-[:FOR_VEHICLE]->(v3)
+CREATE (c4)-[:MADE_PURCHASE]->(p4)
+CREATE (p4)-[:FOR_VEHICLE]->(v4)
+CREATE (c1)-[:MADE_PURCHASE]->(p5)
+CREATE (p5)-[:FOR_VEHICLE]->(v5)
+// Create Relationships - Ratings
+CREATE (c1)-[:RATED {rating: 5, comment: 'Excellent scooter'}]->(v1)
+CREATE (c2)-[:RATED {rating: 4, comment: 'Good bike'}]->(v2)
+
+CREATE (c3)-[:RATED {rating: 5, comment: 'Great car'}]->(v3)
+CREATE (c4)-[:RATED {rating: 4, comment: 'Comfortable SUV'}]->(v4)
+CREATE (c1)-[:RATED {rating: 5, comment: 'Amazing electric vehicle'}]->(v5)
+// Create Relationships - Recommendations
+CREATE (c1)-[:RECOMMENDED {to: 'friends'}]->(v1)
+CREATE (c2)-[:RECOMMENDED {to: 'family'}]->(v2)
+CREATE (c3)-[:RECOMMENDED {to: 'colleagues'}]->(v3)
+CREATE (c4)-[:RECOMMENDED {to: 'neighbors'}]->(v4)
+CREATE (c1)-[:RECOMMENDED {to: 'social media'}]->(v5)
+// Query a: List characteristics of four wheeler types
+MATCH (v:Vehicle)-[:IS_TYPE]->(vt:VehicleType {type: 'Four-Wheeler'})
+RETURN v.model, v.brand, v.price, v.fuel_efficiency
+// Query b: List name of customers who bought a two wheeler vehicle
+MATCH
+(c:Customer)-[:MADE_PURCHASE]->(p:Purchase)-[:FOR_VEHICLE]->(v:Vehicle)-[:IS_TYPE]->(vt:VehicleType
+{type: 'Two-Wheeler'})
+RETURN c.name, v.model, p.amount
+// Query c: List customers who bought more than one type of vehicle
+MATCH
+(c:Customer)-[:MADE_PURCHASE]->(p:Purchase)-[:FOR_VEHICLE]->(v:Vehicle)-[:IS_TYPE]->(vt:VehicleType)
+WITH c, COLLECT(DISTINCT vt.type) AS vehicle_types
+WHERE SIZE(vehicle_types) > 1
+RETURN c.name, vehicle_types
+// Query d: List most recommended vehicle type
+MATCH (c:Customer)-[r:RECOMMENDED]->(v:Vehicle)-[:IS_TYPE]->(vt:VehicleType)
+WITH vt.type AS vehicle_type, COUNT(r) AS recommendation_count
+RETURN vehicle_type, recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1
+
+Slip 24 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendar Input Types</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #f4f4f4;
+padding: 20px;
+}
+.container {
+background: white;
+padding: 30px;
+border-radius: 8px;
+max-width: 500px;
+margin: 0 auto;
+box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+h1 {
+text-align: center;
+color: #333;
+margin-bottom: 30px;
+}
+.form-group {
+margin-bottom: 20px;
+}
+label {
+display: block;
+margin-bottom: 5px;
+font-weight: bold;
+color: #555;
+}
+input {
+width: 100%;
+padding: 10px;
+border: 1px solid #ddd;
+border-radius: 4px;
+box-sizing: border-box;
+font-size: 14px;
+}
+button {
+width: 100%;
+padding: 12px;
+background-color: #007bff;
+color: white;
+border: none;
+border-radius: 4px;
+cursor: pointer;
+font-size: 16px;
+}
+button:hover {
+background-color: #0056b3;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Input Types Examples</h1>
+<form>
+<div class="form-group">
+<label>Date:</label>
+<input type="date">
+
+</div>
+<div class="form-group">
+<label>Datetime:</label>
+<input type="datetime">
+</div>
+<div class="form-group">
+<label>Datetime-local:</label>
+<input type="datetime-local">
+</div>
+<div class="form-group">
+<label>Month:</label>
+<input type="month">
+</div>
+<div class="form-group">
+<label>Time:</label>
+<input type="time">
+</div>
+<div class="form-group">
+<label>Week:</label>
+<input type="week">
+</div>
+<button type="submit">Submit</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 24 — Q2 Solution (Neo4j (Cypher))
+// Create Book Types
+CREATE (bt1:BookType {type: 'Text', description: 'Textbook for academic courses'})
+CREATE (bt2:BookType {type: 'Reference', description: 'Reference material'})
+CREATE (bt3:BookType {type: 'Bibliography', description: 'Biographical books'})
+CREATE (bt4:BookType {type: 'Fiction', description: 'Fictional literature'})
+CREATE (bt5:BookType {type: 'Non-Fiction', description: 'Factual books'})
+// Create Books
+CREATE (b1:Book {title: 'Mathematics Textbook', author: 'Dr. Sharma', isbn: '1234567890', pages:
+350})
+CREATE (b2:Book {title: 'Physics Reference', author: 'Prof. Verma', isbn: '1234567891', pages: 280})
+CREATE (b3:Book {title: 'History of India', author: 'Dr. Patel', isbn: '1234567892', pages: 420})
+CREATE (b4:Book {title: 'Computer Science', author: 'Mr. Kumar', isbn: '1234567893', pages: 320})
+CREATE (b5:Book {title: 'English Literature', author: 'Ms. Joshi', isbn: '1234567894', pages: 290})
+// Create Students
+CREATE (s1:Student {name: 'Rahul Mehta', roll_no: '101', class: 'FY', department: 'Computer
+Science'})
+CREATE (s2:Student {name: 'Priya Shah', roll_no: '102', class: 'SY', department: 'Engineering'})
+CREATE (s3:Student {name: 'Amit Kumar', roll_no: '103', class: 'TY', department: 'Science'})
+CREATE (s4:Student {name: 'Sneha Singh', roll_no: '104', class: 'FY', department: 'Arts'})
+CREATE (s5:Student {name: 'Raj Verma', roll_no: '105', class: 'SY', department: 'Commerce'})
+// Create Purchases
+CREATE (p1:Purchase {purchase_id: 'P001', date: '2023-09-15', amount: 500})
+CREATE (p2:Purchase {purchase_id: 'P002', date: '2023-09-20', amount: 350})
+CREATE (p3:Purchase {purchase_id: 'P003', date: '2023-09-25', amount: 420})
+CREATE (p4:Purchase {purchase_id: 'P004', date: '2023-10-01', amount: 320})
+CREATE (p5:Purchase {purchase_id: 'P005', date: '2023-10-05', amount: 290})
+// Create Relationships - Book Types
+CREATE (b1)-[:IS_TYPE]->(bt1)
+CREATE (b2)-[:IS_TYPE]->(bt2)
+CREATE (b3)-[:IS_TYPE]->(bt3)
+CREATE (b4)-[:IS_TYPE]->(bt1)
+CREATE (b5)-[:IS_TYPE]->(bt4)
+// Create Relationships - Student Purchases
+CREATE (s1)-[:BOUGHT]->(p1)
+CREATE (p1)-[:FOR_BOOK]->(b1)
+CREATE (s1)-[:BOUGHT]->(p2)
+CREATE (p2)-[:FOR_BOOK]->(b2)
+CREATE (s2)-[:BOUGHT]->(p3)
+CREATE (p3)-[:FOR_BOOK]->(b3)
+CREATE (s3)-[:BOUGHT]->(p4)
+CREATE (p4)-[:FOR_BOOK]->(b4)
+CREATE (s4)-[:BOUGHT]->(p5)
+CREATE (p5)-[:FOR_BOOK]->(b5)
+// Create Relationships - Ratings
+CREATE (s1)-[:RATED {rating: 5, comment: 'Excellent textbook'}]->(b1)
+CREATE (s1)-[:RATED {rating: 4, comment: 'Good reference'}]->(b2)
+CREATE (s2)-[:RATED {rating: 5, comment: 'Comprehensive history'}]->(b3)
+CREATE (s3)-[:RATED {rating: 4, comment: 'Well written'}]->(b4)
+CREATE (s4)-[:RATED {rating: 3, comment: 'Average literature'}]->(b5)
+// Create Relationships - Recommendations
+CREATE (s1)-[:RECOMMENDED {to: 'classmates'}]->(b1)
+CREATE (s2)-[:RECOMMENDED {to: 'friends'}]->(b3)
+CREATE (s3)-[:RECOMMENDED {to: 'juniors'}]->(b4)
+// Query a: List books of type 'text'
+MATCH (b:Book)-[:IS_TYPE]->(bt:BookType {type: 'Text'})
+RETURN b.title, b.author, b.pages
+// Query b: List name of student who bought text and reference types books
+MATCH (s:Student)-[:BOUGHT]->(p:Purchase)-[:FOR_BOOK]->(b:Book)-[:IS_TYPE]->(bt:BookType)
+WHERE bt.type IN ['Text', 'Reference']
+WITH s, COLLECT(DISTINCT bt.type) AS book_types
+WHERE SIZE(book_types) = 2
+RETURN s.name, book_types
+
+// Query c: List most recommended book type
+MATCH (s:Student)-[:RECOMMENDED]->(b:Book)-[:IS_TYPE]->(bt:BookType)
+WITH bt.type AS book_type, COUNT(*) AS recommendation_count
+RETURN book_type, recommendation_count
+ORDER BY recommendation_count DESC
+LIMIT 1
+// Query d: List student who buy more than one type of book
+MATCH (s:Student)-[:BOUGHT]->(p:Purchase)-[:FOR_BOOK]->(b:Book)-[:IS_TYPE]->(bt:BookType)
+WITH s, COLLECT(DISTINCT bt.type) AS book_types
+WHERE SIZE(book_types) > 1
+RETURN s.name, book_types, SIZE(book_types) AS types_count
+
+Slip 25 — Q1 Solution (HTML)
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Entry Form</title>
+<style>
+body {
+font-family: Arial, sans-serif;
+background-color: #e8f4f8;
+margin: 0;
+padding: 20px;
+}
+.form-container {
+background-color: white;
+padding: 30px;
+border-radius: 10px;
+max-width: 500px;
+margin: 0 auto;
+box-shadow: 0 0 15px rgba(0,0,0,0.1);
+}
+h1 {
+text-align: center;
+color: #2c3e50;
+margin-bottom: 30px;
+font-size: 24px;
+}
+.form-group {
+margin-bottom: 20px;
+}
+label {
+display: block;
+margin-bottom: 8px;
+font-weight: bold;
+color: #34495e;
+}
+input, select, textarea {
+width: 100%;
+padding: 10px;
+border: 2px solid #bdc3c7;
+border-radius: 5px;
+box-sizing: border-box;
+font-size: 14px;
+}
+input:focus, select:focus, textarea:focus {
+border-color: #3498db;
+outline: none;
+}
+.checkbox-group {
+display: flex;
+flex-wrap: wrap;
+gap: 15px;
+margin-top: 5px;
+}
+.checkbox-group label {
+display: flex;
+align-items: center;
+gap: 5px;
+font-weight: normal;
+}
+button {
+width: 100%;
+
+padding: 12px;
+background-color: #27ae60;
+color: white;
+border: none;
+border-radius: 5px;
+cursor: pointer;
+font-size: 16px;
+font-weight: bold;
+}
+button:hover {
+background-color: #219a52;
+}
+</style>
+</head>
+<body>
+<div class="form-container">
+<h1>ENTRY FORM</h1>
+<form>
+<div class="form-group">
+<label>Enter your Name:</label>
+<input type="text" required>
+</div>
+<div class="form-group">
+<label>Enter your Age:</label>
+<input type="number" min="1" max="100" required>
+</div>
+<div class="form-group">
+<label>Enter your Address:</label>
+<textarea rows="3" required></textarea>
+</div>
+<div class="form-group">
+<label>Communication Skills:</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="skills"> Reading</label>
+<label><input type="checkbox" name="skills"> Writing</label>
+<label><input type="checkbox" name="skills"> Speaking</label>
+</div>
+</div>
+<div class="form-group">
+<label>Language Known:</label>
+<div class="checkbox-group">
+<label><input type="checkbox" name="languages"> English</label>
+<label><input type="checkbox" name="languages"> Hindi</label>
+<label><input type="checkbox" name="languages"> Marathi</label>
+</div>
+</div>
+<div class="form-group">
+<label>Enter your Password:</label>
+<input type="password" required>
+</div>
+<button type="submit">Submit Form</button>
+</form>
+</div>
+</body>
+</html>
+
+Slip 25 — Q2 Solution (Neo4j (Cypher))
+// Create Departments
+CREATE (d1:Department {name: 'Physics', head: 'Dr. Sharma', building: 'Science Block', established:
+1950})
+CREATE (d2:Department {name: 'Geography', head: 'Dr. Patel', building: 'Arts Block', established:
+1960})
+CREATE (d3:Department {name: 'Computer', head: 'Dr. Kumar', building: 'Technology Block',
+established: 1985})
+CREATE (d4:Department {name: 'Mathematics', head: 'Dr. Verma', building: 'Science Block',
+established: 1955})
+CREATE (d5:Department {name: 'Chemistry', head: 'Dr. Joshi', building: 'Science Block', established:
+1952})
+// Create Courses
+CREATE (c1:Course {name: 'Quantum Physics', credits: 4, duration: '1 year', fee: 50000})
+CREATE (c2:Course {name: 'Physical Geography', credits: 3, duration: '6 months', fee: 30000})
+CREATE (c3:Course {name: 'Data Structures', credits: 4, duration: '1 year', fee: 60000})
+CREATE (c4:Course {name: 'Advanced Calculus', credits: 3, duration: '6 months', fee: 40000})
+CREATE (c5:Course {name: 'Organic Chemistry', credits: 4, duration: '1 year', fee: 45000})
+CREATE (c6:Course {name: 'Computer Networks', credits: 3, duration: '6 months', fee: 35000})
+CREATE (c7:Course {name: 'Statistics', credits: 3, duration: '6 months', fee: 32000})
+// Create People (Students/Recommenders)
+CREATE (p1:Person {name: 'Rahul Mehta', type: 'Student', email: 'rahul@university.edu'})
+CREATE (p2:Person {name: 'Priya Sharma', type: 'Student', email: 'priya@university.edu'})
+CREATE (p3:Person {name: 'Amit Verma', type: 'Alumni', email: 'amit@company.com'})
+CREATE (p4:Person {name: 'Sneha Patel', type: 'Faculty', email: 'sneha@university.edu'})
+CREATE (p5:Person {name: 'Raj Kumar', type: 'Industry Expert', email: 'raj@techfirm.com'})
+// Create Relationships - Departments conduct Courses
+CREATE (d1)-[:CONDUCTS]->(c1)
+CREATE (d2)-[:CONDUCTS]->(c2)
+CREATE (d3)-[:CONDUCTS]->(c3)
+CREATE (d4)-[:CONDUCTS]->(c4)
+CREATE (d5)-[:CONDUCTS]->(c5)
+CREATE (d3)-[:CONDUCTS]->(c6)
+CREATE (d4)-[:CONDUCTS]->(c7)
+CREATE (d1)-[:CONDUCTS]->(c7) // Multiple departments conduct Statistics
+// Create Relationships - Recommendations
+CREATE (p1)-[:RECOMMENDED {rating: 5, comment: 'Excellent course', date: '2023-09-15'}]->(c3)
+CREATE (p2)-[:RECOMMENDED {rating: 4, comment: 'Very informative', date: '2023-09-20'}]->(c2)
+CREATE (p3)-[:RECOMMENDED {rating: 5, comment: 'Industry relevant', date: '2023-09-25'}]->(c3)
+CREATE (p4)-[:RECOMMENDED {rating: 4, comment: 'Well structured', date: '2023-10-01'}]->(c1)
+CREATE (p5)-[:RECOMMENDED {rating: 5, comment: 'Cutting edge content', date: '2023-10-05'}]->(c6)
+CREATE (p1)-[:RECOMMENDED {rating: 3, comment: 'Average course', date: '2023-10-10'}]->(c7)
+// Query a: List details of all departments in the university
+MATCH (d:Department)
+RETURN d.name, d.head, d.building, d.established
+ORDER BY d.established
+// Query b: List names of courses provided by Physics department
+MATCH (d:Department {name: 'Physics'})-[:CONDUCTS]->(c:Course)
+RETURN c.name, c.credits, c.fee
+// Query c: List most recommended course in Geography department
+MATCH (d:Department {name: 'Geography'})-[:CONDUCTS]->(c:Course)<-[r:RECOMMENDED]-(p:Person)
+WITH c, AVG(r.rating) AS avg_rating, COUNT(r) AS recommendation_count
+RETURN c.name, avg_rating, recommendation_count
+ORDER BY avg_rating DESC, recommendation_count DESC
+LIMIT 1
+// Query d: List names of common courses across Mathematics and Computer department
+MATCH (d1:Department {name: 'Mathematics'})-[:CONDUCTS]->(c:Course)<-[:CONDUCTS]-(d2:Department
+{name: 'Computer'})
+RETURN c.name, c.credits
+
+
